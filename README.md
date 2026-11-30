@@ -89,7 +89,7 @@ source of truth. Swap it for a CMS later without touching components.
 
 - **Verbatim from the live site:** company story, the six core values, HQ
   address, the "we are looking for team players who…" list, leadership names
-  and titles, brand leadership, order/review destinations, phone number.
+  and titles, brand leadership, order destinations, phone number.
 - **Written for this rebuild:** the one-line gloss under each core value, brand
   blurbs, section headings. These are editorial and should be reviewed.
 - **Marked `NEEDS REVIEW`:** `applicationPositions` (the live form's position

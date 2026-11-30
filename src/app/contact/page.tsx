@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { brands, company, hqAddressLines } from "@/content/site";
+import { company, hqAddressLines } from "@/content/site";
 import { Button, Card, Container, Section, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export default function ContactPage() {
       </div>
 
       <Section>
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           <Card>
             <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
               Headquarters
@@ -71,30 +71,6 @@ export default function ContactPage() {
             </ul>
           </Card>
 
-          <Card>
-            <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
-              Leave a review
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed muted">
-              Guest feedback goes straight to the brand team that can act on it.
-            </p>
-            <ul className="mt-5 space-y-2.5 text-sm font-semibold">
-              {brands
-                .filter((b) => b.reviewUrl)
-                .map((b) => (
-                  <li key={b.slug}>
-                    <a
-                      href={b.reviewUrl!}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: "var(--accent)" }}
-                    >
-                      {b.displayName} →
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </Card>
         </div>
 
         <div className="mt-12">

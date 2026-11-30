@@ -82,7 +82,6 @@ export type Brand = {
   description: string[];
   orderUrl: string | null;
   careersUrl: string;
-  reviewUrl: string | null;
   accent: string;
   team?: { name: string; title: string; email?: string }[];
 };
@@ -102,7 +101,6 @@ export const brands: Brand[] = [
     ],
     orderUrl: "https://www.jerseymikes.com/locations",
     careersUrl: "/careers/apply?brand=jersey-mikes",
-    reviewUrl: "https://contact.jerseymikeslistens.com/",
     accent: "brand-jm",
     team: [
       { name: "Dom Lopes", title: "Operating Partner" },
@@ -124,7 +122,6 @@ export const brands: Brand[] = [
     ],
     orderUrl: "https://daveshotchicken.com/locations/",
     careersUrl: "/careers/apply?brand=daves-hot-chicken",
-    reviewUrl: "https://survey.ovationup.com/65f21c1c79d01a5a7fabf7e6/leave-survey",
     accent: "brand-dhc",
     team: [{ name: "Tony Carter", title: "Founder & President of Dave's Hot Chicken" }],
   },
@@ -142,7 +139,6 @@ export const brands: Brand[] = [
     ],
     orderUrl: "https://orderonline.moguchinese.com/",
     careersUrl: "/careers/apply?brand=mogu",
-    reviewUrl: null,
     accent: "brand-mogu",
     team: [
       { name: "Neal Elliott", title: "Brand President" },

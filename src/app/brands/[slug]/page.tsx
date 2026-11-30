@@ -57,11 +57,6 @@ export default async function BrandPage({
             <Button href={brand.careersUrl} variant="outline">
               Work here
             </Button>
-            {brand.reviewUrl ? (
-              <Button href={brand.reviewUrl} variant="ghost">
-                Leave a review
-              </Button>
-            ) : null}
           </div>
         </Container>
       </div>
