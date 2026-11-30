@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { brandBySlug, brands } from "@/content/site";
-import { Button, Card, Container, Eyebrow, Section } from "@/components/ui";
+import { Button, Container, Eyebrow, Section, SectionHeading } from "@/components/ui";
 import { Logo } from "@/components/logo";
 import { Avatar } from "@/components/avatar";
 
@@ -72,33 +72,53 @@ export default async function BrandPage({
       </div>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
-          <div className="space-y-5 text-lg leading-relaxed muted">
-            {brand.description.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-          </div>
-
-          {brand.team?.length ? (
-            <Card>
-              <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
-                Brand leadership
-              </h2>
-              <ul className="mt-6 space-y-5">
-                {brand.team.map((person) => (
-                  <li key={person.name} className="flex items-center gap-4">
-                    <Avatar name={person.name} size={52} />
-                    <span>
-                      <span className="block font-semibold">{person.name}</span>
-                      <span className="block text-sm muted">{person.title}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          ) : null}
+        <div className="max-w-3xl space-y-5 text-lg leading-relaxed muted">
+          {brand.description.map((p) => (
+            <p key={p.slice(0, 40)}>{p}</p>
+          ))}
         </div>
       </Section>
+
+      {brand.team?.length ? (
+        <Section sunk>
+          <SectionHeading
+            eyebrow="Our people"
+            title={`${brand.displayName} leadership`}
+            lede={`The team running ${brand.name}.`}
+          />
+          {/* gap-px + per-cell outline draws the dividers, so a part-full last
+              row stays blank instead of showing a block of divider colour. */}
+          <ul
+            className="mt-12 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3"
+            style={{ borderColor: "var(--line)", backgroundColor: "var(--bg-elev)" }}
+          >
+            {brand.team.map((person) => (
+              <li
+                key={person.name}
+                className="p-6 outline-1 sm:p-7"
+                style={{ backgroundColor: "var(--bg-elev)", outlineColor: "var(--line)" }}
+              >
+                <Avatar name={person.name} size={76} />
+                <p className="mt-4 text-lg font-semibold">{person.name}</p>
+                <p className="mt-1 text-sm leading-snug muted">{person.title}</p>
+                {person.bio ? (
+                  <p className="mt-3 text-sm leading-relaxed muted">{person.bio}</p>
+                ) : null}
+                {person.email ? (
+                  <a
+                    href={`mailto:${person.email}`}
+                    className="mt-4 inline-block text-sm font-medium break-all hover:opacity-70"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    {person.email}
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
     </>
   );
 }

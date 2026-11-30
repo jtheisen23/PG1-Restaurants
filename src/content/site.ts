@@ -87,6 +87,13 @@ export type BrandLogo = {
   height: number;
 };
 
+export type TeamMember = {
+  name: string;
+  title: string;
+  email?: string;
+  bio?: string;
+};
+
 export type Brand = {
   slug: string;
   name: string;
@@ -99,7 +106,7 @@ export type Brand = {
   careersUrl: string;
   accent: string;
   logo: BrandLogo;
-  team?: { name: string; title: string; email?: string }[];
+  team?: TeamMember[];
 };
 
 export const brands: Brand[] = [
@@ -120,9 +127,19 @@ export const brands: Brand[] = [
     accent: "brand-jm",
     logo: { src: "/logos/jersey-mikes.webp", width: 500, height: 364 },
     team: [
-      { name: "Dom Lopes", title: "Operating Partner" },
-      { name: "Delvin Kyle", title: "VP of Operations" },
-      { name: "Austin Wagoner", title: "VP of Operations" },
+      { name: "Dom Lopes", title: "Operating Partner", email: "dom@pg1restaurants.com" },
+      { name: "Delvin Kyle", title: "VP of Operations", email: "delvin@pg1restaurants.com" },
+      { name: "Austin Wagoner", title: "VP of Operations", email: "austinw@pg1restaurants.com" },
+      { name: "Thomas Yego", title: "Director of Operations", email: "thomas@pg1restaurants.com" },
+      { name: "David Thalman", title: "Director of Operations", email: "david@pg1restaurants.com" },
+      { name: "Melissa Boyd", title: "Director of Operations", email: "melissa@pg1restaurants.com" },
+      { name: "Emma Stanley", title: "Director of Operations", email: "emma@pg1restaurants.com" },
+      { name: "Marcus Carter", title: "Director of Operations", email: "marcus@pg1restaurants.com" },
+      { name: "Loghan Drumheller", title: "Director of Operations", email: "loghan@pg1restaurants.com" },
+      { name: "Jasmine Toney", title: "Director of Operations", email: "jasmine@pg1restaurants.com" },
+      { name: "Gabriel Metzger", title: "Director of Operations", email: "gabriel@pg1restaurants.com" },
+      { name: "Tyler Zadloudil", title: "Director of Operations", email: "tyler@pg1restaurants.com" },
+      { name: "Rudy Rojas", title: "Director of Operations", email: "rudy@pg1restaurants.com" },
     ],
   },
   {
@@ -141,7 +158,38 @@ export const brands: Brand[] = [
     careersUrl: "/careers/apply?brand=daves-hot-chicken",
     accent: "brand-dhc",
     logo: { src: "/logos/daves-hot-chicken.png", width: 1000, height: 1000 },
-    team: [{ name: "Tony Carter", title: "Founder & President of Dave's Hot Chicken" }],
+    team: [
+      {
+        name: "Tony Carter",
+        title: "Founder, Inspire DHC",
+        bio: "Tony began his journey at Jersey Mike's, where he developed a passion for the restaurant industry and strong leadership skills. Today, he's the proud owner and operator of Dave's Hot Chicken, bringing bold flavors and entrepreneurial drive to every location.",
+      },
+      {
+        name: "Mookie Golden",
+        title: "Founder, Inspire DHC",
+        bio: "Mookie grew up working in restaurants, sparking a lifelong passion for the industry. Today, he owns and operates Jersey Mike's, Dave's Hot Chicken, and multiple other dining concepts.",
+      },
+      {
+        name: "Gordon Pannill",
+        title: "Founder, Inspire DHC",
+        bio: "Gordon entered the restaurant industry with a sharp business mindset and a drive for growth. He now owns Jersey Mike's, Dave's Hot Chicken, and other restaurant concepts.",
+      },
+      {
+        name: "Almerindo Graziano",
+        title: "Founder, Inspire DHC",
+        bio: "Al has opened Jersey Mike's and is now passionate about expanding Dave's Hot Chicken across New England. He's driven by a love for introducing exciting food experiences to new markets.",
+      },
+      {
+        name: "Davie Wick",
+        title: "Founder, Inspire DHC",
+        bio: "Davie operates and oversees development across New England and will play a key role in expanding Dave's Hot Chicken into Virginia.",
+      },
+      {
+        name: "Anne Goldman",
+        title: "Founder, Inspire DHC",
+        bio: "Anne is passionate about real estate and serves as a trusted expert for Dave's Hot Chicken. She helps guide site selection and strategy with a keen eye for growth.",
+      },
+    ],
   },
   {
     slug: "mogu",
