@@ -72,7 +72,7 @@ function Field({
   );
 }
 
-export function ApplicationForm() {
+export function ApplicationForm({ defaultBrand }: { defaultBrand?: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -177,7 +177,14 @@ export function ApplicationForm() {
         </Field>
 
         <Field label="Brand" name="brand" required>
-          <select id="brand" name="brand" required className={inputClass} style={inputStyle}>
+          <select
+            id="brand"
+            name="brand"
+            required
+            defaultValue={defaultBrand ?? ""}
+            className={inputClass}
+            style={inputStyle}
+          >
             <option value="">Select a brand…</option>
             {brands.map((b) => (
               <option key={b.slug} value={b.name}>

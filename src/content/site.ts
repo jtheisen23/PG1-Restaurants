@@ -101,7 +101,7 @@ export const brands: Brand[] = [
       "We are looking for team players who are easy going, outgoing and friendly, who love to work in a fast-paced, fun environment, and who are always willing to learn more.",
     ],
     orderUrl: "https://www.jerseymikes.com/locations",
-    careersUrl: "/careers/apply",
+    careersUrl: "/careers/apply?brand=jersey-mikes",
     reviewUrl: "https://contact.jerseymikeslistens.com/",
     accent: "brand-jm",
     team: [
@@ -123,7 +123,7 @@ export const brands: Brand[] = [
       "It's loud, fast, and built for people who like a room with energy in it. The standards are the same ones we hold everywhere: clean execution, real hospitality, and operators who develop their teams.",
     ],
     orderUrl: "https://daveshotchicken.com/locations/",
-    careersUrl: "https://www.inspiredhc.com/contact-9",
+    careersUrl: "/careers/apply?brand=daves-hot-chicken",
     reviewUrl: "https://survey.ovationup.com/65f21c1c79d01a5a7fabf7e6/leave-survey",
     accent: "brand-dhc",
     team: [{ name: "Tony Carter", title: "Founder & President of Dave's Hot Chicken" }],

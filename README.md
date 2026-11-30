@@ -58,8 +58,10 @@ manager → full access.
 2. Authorised redirect URI: `https://YOUR-DOMAIN/api/auth/callback/google`
 3. Set `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `AUTH_SECRET`
    (`npx auth secret` generates one).
-4. Set `ALLOWED_EMAIL_DOMAINS`. **Confirm this list** — the scrape found staff
-   on `pg1restaurants.com`, `valleysubsva.com` and `inspiredhc.com`.
+4. Set `ALLOWED_EMAIL_DOMAINS`. The site is consolidating onto
+   `pg1restaurants.com`, so that should be the only entry unless staff still
+   sign in with legacy `valleysubsva.com` (the former Sub Valley domain) or
+   `inspiredhc.com` accounts.
 
 `MANAGER_EMAILS` is a stopgap. The Workspace-native answer is a Google Group
 (`managers@pg1restaurants.com`) checked via the Admin SDK, which needs a service
@@ -146,17 +148,21 @@ the ATS's own embed rather than maintaining two intake paths.
 1. **Photography.** The biggest visual gap. Every section is typographic
    because there are no licensed brand/store/team photos in hand. Real food and
    crew photography would transform this.
-2. **Google Forms themselves.** The intranet pages are built and gated, but the
+2. **One remaining cross-domain address.** `tony@inspiredhc.com` is still on the
+   leadership page, because replacing it means knowing whether a
+   `@pg1restaurants.com` mailbox exists for him. Left working rather than
+   guessed at.
+3. **Google Forms themselves.** The intranet pages are built and gated, but the
    forms need creating in Google Forms and their URLs adding to the env. Until
    then each card shows the HR fallback.
-3. **Public store locations.** The intranet has all 51 store phone numbers, but
+4. **Public store locations.** The intranet has all 51 store phone numbers, but
    no street addresses — the public site still links out to each brand's
    corporate locator. A proper locations page needs the addresses.
-4. **Group-based manager roles**, replacing `MANAGER_EMAILS` (see above).
-5. **Intranet navigation.** Intranet pages currently reuse the public site
+5. **Group-based manager roles**, replacing `MANAGER_EMAILS` (see above).
+6. **Intranet navigation.** Intranet pages currently reuse the public site
    header, so staff see "Apply Now" while signed in. A dedicated intranet shell
    would be tidier.
-6. **Franchisor brand approval.** Jersey Mike's and Dave's Hot Chicken both
+7. **Franchisor brand approval.** Jersey Mike's and Dave's Hot Chicken both
    have rules about franchisee sites using their marks. Worth clearing before
    launch.
-7. **Analytics and a CMS**, if PG1 wants to edit content without a developer.
+8. **Analytics and a CMS**, if PG1 wants to edit content without a developer.

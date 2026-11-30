@@ -91,7 +91,7 @@ export default function CareersPage() {
         <SectionHeading
           eyebrow="Where you could work"
           title="Pick the room that fits you."
-          lede="Each brand hires on its own cadence. Dave's Hot Chicken roles are handled by our partner, Inspired Hospitality Collective."
+          lede="One application, whichever brand you want to work for. Tell us where you'd like to be and the right hiring team picks it up."
         />
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {brands.map((brand) => (
