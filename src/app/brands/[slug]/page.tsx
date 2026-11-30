@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { brandBySlug, brands } from "@/content/site";
 import { Button, Card, Container, Eyebrow, Section } from "@/components/ui";
+import { Logo } from "@/components/logo";
 
 export function generateStaticParams() {
   return brands.map((b) => ({ slug: b.slug }));
@@ -45,6 +46,14 @@ export default async function BrandPage({
           style={{ backgroundColor: accentVar[brand.accent] }}
         />
         <Container>
+          <div className="mb-8 flex h-20 items-center sm:h-24">
+            <Logo
+              asset={brand.logo}
+              alt={`${brand.name} logo`}
+              priority
+              className="max-h-20 w-auto max-w-[260px] object-contain sm:max-h-24"
+            />
+          </div>
           <Eyebrow>Since {brand.since}</Eyebrow>
           <h1 className="display max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)]">
             {brand.name}

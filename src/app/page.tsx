@@ -7,12 +7,7 @@ import {
   story,
 } from "@/content/site";
 import { Button, Card, Container, Eyebrow, Section, SectionHeading } from "@/components/ui";
-
-const accentVar: Record<string, string> = {
-  "brand-jm": "var(--color-brand-jm)",
-  "brand-dhc": "var(--color-brand-dhc)",
-  "brand-mogu": "var(--color-brand-mogu)",
-};
+import { Logo } from "@/components/logo";
 
 function Hero() {
   return (
@@ -70,13 +65,15 @@ function Brands() {
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {brands.map((brand) => (
           <Card key={brand.slug} className="flex flex-col">
-            <div className="flex items-center justify-between gap-3">
-              <span
-                className="inline-block size-3 rounded-full"
-                style={{ backgroundColor: accentVar[brand.accent] }}
-                aria-hidden="true"
-              />
-              <span className="text-xs font-semibold tracking-[0.14em] uppercase muted">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex h-14 items-center">
+                <Logo
+                  asset={brand.logo}
+                  alt={`${brand.name} logo`}
+                  className="max-h-14 w-auto max-w-[150px] object-contain"
+                />
+              </div>
+              <span className="text-xs font-semibold tracking-[0.14em] whitespace-nowrap uppercase muted">
                 Since {brand.since}
               </span>
             </div>

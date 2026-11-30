@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { nav } from "@/content/site";
+import { nav, pg1Logo } from "@/content/site";
+import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
 
@@ -21,11 +22,13 @@ export function SiteHeader() {
     >
       <Container>
         <div className="flex h-16 items-center justify-between gap-4 sm:h-20">
-          <Link href="/" className="group flex items-baseline gap-2">
-            <span className="display text-2xl sm:text-3xl">PG1</span>
-            <span className="hidden text-xs font-semibold tracking-[0.18em] uppercase muted sm:inline">
-              Restaurants
-            </span>
+          <Link href="/" className="flex items-center">
+            <Logo
+              asset={pg1Logo}
+              alt="PG1 Restaurants"
+              priority
+              className="h-8 w-auto sm:h-9"
+            />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">

@@ -131,6 +131,22 @@ the ATS's own embed rather than maintaining two intake paths.
 
 ## Design notes
 
+- **Logos.** Supplied by PG1, who confirmed they have permission to use the
+  franchise marks. They live in `public/logos/` and are rendered through
+  `src/components/logo.tsx`.
+
+  The PG1 and MÓGŪ marks have black lettering that disappears on a dark
+  background, so `-dark.png` variants were generated: near-greyscale dark pixels
+  recoloured to cream, while saturated brand colours (the blue "1", the green
+  mushroom and "MODERN") and light pixels (the mushroom stem) were left
+  untouched. Jersey Mike's and Dave's are full-colour badges and work on both
+  backgrounds as supplied, so they have no variant.
+
+  Both files sit in the markup and CSS picks one, because the theme can come
+  from the OS *or* the manual toggle — a `<picture>` media query would only
+  catch the first. The visible image carries the alt text; the hidden twin is
+  `aria-hidden` so screen readers don't hear the name twice.
+
 - **No web fonts.** Typography uses high-quality system stacks, so there is no
   render-blocking font fetch and no third-party request.
 - **Light + dark**, driven by CSS custom properties in `src/app/globals.css`.
@@ -145,9 +161,9 @@ the ATS's own embed rather than maintaining two intake paths.
 
 ## What's not built yet
 
-1. **Photography.** The biggest visual gap. Every section is typographic
-   because there are no licensed brand/store/team photos in hand. Real food and
-   crew photography would transform this.
+1. **Photography.** Brand logos are in place, but there are still no food,
+   store or crew photos. That's the remaining visual gap, and the one that
+   would change the site most.
 2. **One remaining cross-domain address.** `tony@inspiredhc.com` is still on the
    leadership page, because replacing it means knowing whether a
    `@pg1restaurants.com` mailbox exists for him. Left working rather than

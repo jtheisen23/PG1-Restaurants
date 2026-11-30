@@ -2,17 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brands } from "@/content/site";
 import { Button, Card, Container, Section, SectionHeading } from "@/components/ui";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = {
   title: "Our Brands",
   description:
     "Jersey Mike's Subs, Dave's Hot Chicken and MÓGŪ Modern Chinese Kitchen — the brands operated by PG1 Restaurants.",
-};
-
-const accentVar: Record<string, string> = {
-  "brand-jm": "var(--color-brand-jm)",
-  "brand-dhc": "var(--color-brand-dhc)",
-  "brand-mogu": "var(--color-brand-mogu)",
 };
 
 export default function BrandsPage() {
@@ -34,17 +29,17 @@ export default function BrandsPage() {
             <Card key={brand.slug}>
               <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-14">
                 <div>
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="inline-block size-3 rounded-full"
-                      style={{ backgroundColor: accentVar[brand.accent] }}
-                      aria-hidden="true"
+                  <div className="flex h-16 items-center">
+                    <Logo
+                      asset={brand.logo}
+                      alt={`${brand.name} logo`}
+                      className="max-h-16 w-auto max-w-[190px] object-contain"
                     />
-                    <span className="text-xs font-semibold tracking-[0.14em] uppercase muted">
-                      Since {brand.since}
-                    </span>
                   </div>
-                  <h2 className="display mt-5 text-3xl sm:text-4xl">{brand.name}</h2>
+                  <span className="mt-5 block text-xs font-semibold tracking-[0.14em] uppercase muted">
+                    Since {brand.since}
+                  </span>
+                  <h2 className="display mt-3 text-3xl sm:text-4xl">{brand.name}</h2>
                   <p className="mt-2 text-sm font-medium" style={{ color: "var(--accent)" }}>
                     {brand.kind}
                   </p>

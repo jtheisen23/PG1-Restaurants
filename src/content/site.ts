@@ -28,6 +28,14 @@ export const company = {
   operatingPartners: 3,
 } as const;
 
+/** The PG1 group mark. Black lettering, so it needs a dark-mode variant. */
+export const pg1Logo = {
+  src: "/logos/pg1.avif",
+  darkSrc: "/logos/pg1-dark.png",
+  width: 305,
+  height: 139,
+};
+
 export const hqAddressLines = [
   company.hq.street,
   company.hq.suite,
@@ -72,6 +80,13 @@ export const coreValues = [
   },
 ];
 
+export type BrandLogo = {
+  src: string;
+  darkSrc?: string;
+  width: number;
+  height: number;
+};
+
 export type Brand = {
   slug: string;
   name: string;
@@ -83,6 +98,7 @@ export type Brand = {
   orderUrl: string | null;
   careersUrl: string;
   accent: string;
+  logo: BrandLogo;
   team?: { name: string; title: string; email?: string }[];
 };
 
@@ -102,6 +118,7 @@ export const brands: Brand[] = [
     orderUrl: "https://www.jerseymikes.com/locations",
     careersUrl: "/careers/apply?brand=jersey-mikes",
     accent: "brand-jm",
+    logo: { src: "/logos/jersey-mikes.webp", width: 500, height: 364 },
     team: [
       { name: "Dom Lopes", title: "Operating Partner" },
       { name: "Delvin Kyle", title: "VP of Operations" },
@@ -123,6 +140,7 @@ export const brands: Brand[] = [
     orderUrl: "https://daveshotchicken.com/locations/",
     careersUrl: "/careers/apply?brand=daves-hot-chicken",
     accent: "brand-dhc",
+    logo: { src: "/logos/daves-hot-chicken.png", width: 1000, height: 1000 },
     team: [{ name: "Tony Carter", title: "Founder & President of Dave's Hot Chicken" }],
   },
   {
@@ -140,6 +158,12 @@ export const brands: Brand[] = [
     orderUrl: "https://orderonline.moguchinese.com/",
     careersUrl: "/careers/apply?brand=mogu",
     accent: "brand-mogu",
+    logo: {
+      src: "/logos/mogu.webp",
+      darkSrc: "/logos/mogu-dark.png",
+      width: 1500,
+      height: 464,
+    },
     team: [
       { name: "Neal Elliott", title: "Brand President" },
       { name: "Luke Palumbo", title: "Director of Operations" },

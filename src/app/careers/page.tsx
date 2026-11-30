@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { brands, company, coreValues, lookingFor, referralBonus } from "@/content/site";
 import { Button, Card, Container, Eyebrow, Section, SectionHeading } from "@/components/ui";
+import { Logo } from "@/components/logo";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -96,6 +97,13 @@ export default function CareersPage() {
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {brands.map((brand) => (
             <Card key={brand.slug} className="flex flex-col">
+              <div className="mb-5 flex h-14 items-center">
+                <Logo
+                  asset={brand.logo}
+                  alt={`${brand.name} logo`}
+                  className="max-h-14 w-auto max-w-[150px] object-contain"
+                />
+              </div>
               <h3 className="display text-2xl">{brand.displayName}</h3>
               <p className="mt-2 text-sm font-medium" style={{ color: "var(--accent)" }}>
                 {brand.kind}

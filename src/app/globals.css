@@ -127,3 +127,30 @@
   background-size: 7px 7px;
   opacity: 0.5;
 }
+
+/* ---------------------------------------------------------------
+   Logo theme swap
+
+   Mirrors the token logic above: logos whose lettering is black get a
+   cream-lettered variant for dark mode. Driven by the same
+   data-theme / prefers-color-scheme pair, so the manual toggle works.
+   --------------------------------------------------------------- */
+.logo-for-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-for-light {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .logo-for-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .logo-for-light {
+  display: none;
+}
+:root[data-theme="dark"] .logo-for-dark {
+  display: block;
+}

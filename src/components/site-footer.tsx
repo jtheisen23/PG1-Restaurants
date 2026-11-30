@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { brands, company, hqAddressLines, nav } from "@/content/site";
+import { brands, company, hqAddressLines, nav, pg1Logo } from "@/content/site";
+import { Logo } from "./logo";
 import { Container } from "./ui";
 
 export function SiteFooter() {
@@ -11,7 +12,7 @@ export function SiteFooter() {
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="display text-2xl">PG1 Restaurants</p>
+            <Logo asset={pg1Logo} alt="PG1 Restaurants" className="h-10 w-auto" />
             <p className="mt-3 max-w-xs text-sm leading-relaxed muted">
               {company.tagline}
             </p>
