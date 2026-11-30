@@ -4,7 +4,8 @@ A rebuild of [pg1restaurants.com](https://www.pg1restaurants.com/) as a modern,
 fast, accessible marketing site.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4
-**Output:** 13 routes, all static except the application endpoint.
+**Auth:** Auth.js v5 + Google Workspace SSO for the staff intranet.
+**Output:** 25 routes — public marketing pages plus a gated intranet.
 
 ```bash
 npm install
@@ -16,32 +17,68 @@ npx eslint .    # lint
 
 ---
 
-## ⚠️ Read this first: the current site publishes internal HR material
+## The intranet is now behind Google Workspace SSO
 
-While pulling content from the live Wix site, the crawl found that a large part
-of it is an **employee intranet served publicly, with no login**. Anyone who
-finds the URLs can reach:
+The live Wix site serves most of its content as a **public employee intranet
+with no login** — HR intake collecting employee legal names and pay rates,
+direct deposit forms collecting bank routing and account numbers, W2 requests
+collecting SSN digits, the Paychex payroll login, ~25 vendor accounts, a dozen
+Google Drive folder links, and a staff directory of 13 named people.
 
-| Live page | What's exposed |
+In this rebuild all of that sits behind Google sign-in, restricted to PG1
+Workspace domains.
+
+### How the gate works
+
+`src/middleware.ts` protects `/crew/*` and `/manage/*`. It **fails closed**: if
+`AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` or `AUTH_SECRET` is missing, every
+protected route rewrites to `/locked` and renders nothing of the intranet.
+Verified — with no auth configured, all eight intranet routes return the locked
+page with zero content leakage.
+
+Two tiers:
+
+| Area | Who gets in |
 |---|---|
-| `/about-5` (HR Center) | New-hire intake form — employee legal name, pay rate, underage status, rehire history; raise/promotion request forms |
-| `/direct-deposit-changes` | Direct deposit change form |
-| `/employee-number` | W2 request form |
-| `/resignation-form` | Resignation form |
-| `/about-4` (New Hire Info) | Onboarding instructions, Paychex Flex payroll login, benefits deck |
-| `/glossary` | ~25 vendor/support accounts and phone numbers, plus a dozen Google Drive folder links (manager guides, policy guides, pay-card info) |
-| `/about-3-2`, `/about-3-3` | Internal contact directory and request routing |
-| `/jm` | Full operations directory — 13 named staff with direct email addresses |
+| `/crew` | Anyone signing in with a Google account on a domain in `ALLOWED_EMAIL_DOMAINS` |
+| `/manage` | Same, and additionally listed in `MANAGER_EMAILS` (if that var is unset, any signed-in staff member qualifies) |
 
-Two separate problems: internal operational material is publicly indexed, and
-**forms that collect employee PII are publicly reachable**, which invites both
-scraping and bogus submissions.
+Domain enforcement happens in the `signIn` callback in `src/auth.ts`, not via
+Google's `hd` parameter — `hd` is a UI hint on the account chooser and is not a
+security control.
 
-**This rebuild deliberately contains none of it.** The public site here is
-marketing, brands, leadership, careers and contact only. The intranet needs a
-decision before it moves anywhere — see "What's not built yet" below.
+Verified behaviour: signed out → redirect to `/signin` with a `callbackUrl`;
+non-manager → `/crew` renders but `/manage` redirects back with an explanation;
+manager → full access.
 
----
+### Setting up Google SSO
+
+1. Google Cloud Console → APIs & Services → Credentials → **Create OAuth client
+   ID** → Web application.
+2. Authorised redirect URI: `https://YOUR-DOMAIN/api/auth/callback/google`
+3. Set `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, and `AUTH_SECRET`
+   (`npx auth secret` generates one).
+4. Set `ALLOWED_EMAIL_DOMAINS`. **Confirm this list** — the scrape found staff
+   on `pg1restaurants.com`, `valleysubsva.com` and `inspiredhc.com`.
+
+`MANAGER_EMAILS` is a stopgap. The Workspace-native answer is a Google Group
+(`managers@pg1restaurants.com`) checked via the Admin SDK, which needs a service
+account with domain-wide delegation. Worth doing once the list stops fitting in
+an env var.
+
+### Why the forms are Google Forms
+
+Several intranet forms collect SSN digits or bank routing and account numbers.
+Rebuilding those as native forms would put that data through this app's request
+logs, error tracking and email — a liability with no upside. Workspace-restricted
+Google Forms give PG1 access control, responses in Sheets, and an audit trail
+for free, and PG1 already runs on Google.
+
+Each form reads a published Google Form URL from its own env var (see
+`.env.example`). Unset means the page shows "not set up yet" plus the HR
+contact — never a dead form. The direct-deposit card also links to Paychex Flex,
+where employees can change their own bank details without the data touching
+anyone's inbox.
 
 ## Content provenance
 
@@ -109,13 +146,17 @@ the ATS's own embed rather than maintaining two intake paths.
 1. **Photography.** The biggest visual gap. Every section is typographic
    because there are no licensed brand/store/team photos in hand. Real food and
    crew photography would transform this.
-2. **The employee intranet.** Needs a decision: move it behind auth on this
-   site, move it into a tool built for it (Google Workspace, Notion, an HR
-   portal), or leave it where it is. It should not be rebuilt as public pages.
-3. **Store locations.** The live site links out to each brand's corporate
-   locator. A PG1-owned locations page with addresses and hours would be a real
-   improvement, but needs the store list.
-4. **Franchisor brand approval.** Jersey Mike's and Dave's Hot Chicken both
+2. **Google Forms themselves.** The intranet pages are built and gated, but the
+   forms need creating in Google Forms and their URLs adding to the env. Until
+   then each card shows the HR fallback.
+3. **Public store locations.** The intranet has all 51 store phone numbers, but
+   no street addresses — the public site still links out to each brand's
+   corporate locator. A proper locations page needs the addresses.
+4. **Group-based manager roles**, replacing `MANAGER_EMAILS` (see above).
+5. **Intranet navigation.** Intranet pages currently reuse the public site
+   header, so staff see "Apply Now" while signed in. A dedicated intranet shell
+   would be tidier.
+6. **Franchisor brand approval.** Jersey Mike's and Dave's Hot Chicken both
    have rules about franchisee sites using their marks. Worth clearing before
    launch.
-5. **Analytics and a CMS**, if PG1 wants to edit content without a developer.
+7. **Analytics and a CMS**, if PG1 wants to edit content without a developer.

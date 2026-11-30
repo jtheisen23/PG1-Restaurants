@@ -82,10 +82,15 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>
-          <p>
-            PG1 Restaurants is an independent franchisee and operator. Brand names
-            are the property of their respective owners.
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p>
+              PG1 Restaurants is an independent franchisee and operator. Brand
+              names are the property of their respective owners.
+            </p>
+            <Link href="/crew" className="font-medium whitespace-nowrap hover:opacity-70">
+              Staff sign in
+            </Link>
+          </div>
         </div>
       </Container>
     </footer>
