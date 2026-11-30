@@ -149,6 +149,10 @@ the ATS's own embed rather than maintaining two intake paths.
 
 - **No web fonts.** Typography uses high-quality system stacks, so there is no
   render-blocking font fetch and no third-party request.
+- **Accent colour** is `#0a71b4`, sampled directly from the "1" in the PG1
+  logo. Dark mode uses `#55aee7` — the same hue lightened for a dark ground.
+  Every accent pairing clears WCAG AA: 4.91:1 as text on cream, 5.21:1 for
+  white on the accent button, 7.83:1 in dark mode.
 - **Light + dark**, driven by CSS custom properties in `src/app/globals.css`.
   An inline script applies the stored theme before paint, so there's no flash.
   Theme state is read via `useSyncExternalStore` from `<html data-theme>`.
