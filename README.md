@@ -54,15 +54,23 @@ manager → full access.
 ### Status: configured on the production deployment
 
 Google SSO is live on `pg1-restaurants.vercel.app`. `AUTH_GOOGLE_ID`,
-`AUTH_GOOGLE_SECRET` and `AUTH_SECRET` are set for the **production**
-environment only, so preview deployments and local `npm run dev` still show
-the locked page until those are copied across. `ALLOWED_EMAIL_DOMAINS` is
-`pg1restaurants.com` and `MANAGER_EMAILS` is unset, so any signed-in staff
-member reaches both `/crew` and `/manage`.
+`AUTH_GOOGLE_SECRET` and `AUTH_SECRET` are set for production, preview and
+development. `ALLOWED_EMAIL_DOMAINS` is `pg1restaurants.com` and
+`MANAGER_EMAILS` is unset, so any signed-in staff member reaches both `/crew`
+and `/manage`.
 
-Because Google matches redirect URIs exactly, sign-in only works on the
-production alias. Each preview deployment has its own hostname and would need
-its own registered URI.
+**Google matches redirect URIs exactly**, so a hostname only works once its
+callback is registered on the OAuth client. Production is registered. To sign
+in anywhere else, add that hostname's callback in Google Cloud Console →
+Credentials → the OAuth client → Authorized redirect URIs:
+
+    http://localhost:3000/api/auth/callback/google          (local dev)
+    https://<branch-alias>.vercel.app/api/auth/callback/google  (preview)
+
+Until then those environments reach the sign-in page and fail at Google with
+`redirect_uri_mismatch` rather than showing the locked page — the secrets are
+present, so the gate opens; it is Google that refuses the unregistered
+callback.
 
 ### Setting it up again (new domain, new project)
 
