@@ -1,0 +1,107 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { nav } from "@/content/site";
+import { ThemeToggle } from "./theme-toggle";
+import { Container } from "./ui";
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header
+      className="sticky top-0 z-50 border-b backdrop-blur-md"
+      style={{
+        borderColor: "var(--line)",
+        backgroundColor: "color-mix(in srgb, var(--bg) 88%, transparent)",
+      }}
+    >
+      <Container>
+        <div className="flex h-16 items-center justify-between gap-4 sm:h-20">
+          <Link href="/" className="group flex items-baseline gap-2">
+            <span className="display text-2xl sm:text-3xl">PG1</span>
+            <span className="hidden text-xs font-semibold tracking-[0.18em] uppercase muted sm:inline">
+              Restaurants
+            </span>
+          </Link>
+
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+            {nav.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className="rounded-full px-4 py-2 text-sm font-medium transition-colors hover:opacity-70"
+                  style={{ color: active ? "var(--accent)" : "var(--fg)" }}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href="/careers/apply"
+              className="hidden rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 sm:inline-flex"
+              style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
+            >
+              Apply Now
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label="Toggle navigation menu"
+              className="inline-flex size-10 items-center justify-center rounded-full border lg:hidden"
+              style={{ borderColor: "var(--line)", color: "var(--fg)" }}
+            >
+              <span aria-hidden="true">{open ? "✕" : "☰"}</span>
+            </button>
+          </div>
+        </div>
+      </Container>
+
+      {open ? (
+        <div
+          id="mobile-nav"
+          className="border-t lg:hidden"
+          style={{ borderColor: "var(--line)", backgroundColor: "var(--bg)" }}
+        >
+          <Container>
+            <nav className="flex flex-col py-4" aria-label="Mobile">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-2 py-3 text-base font-medium"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <Link
+                href="/careers/apply"
+                onClick={() => setOpen(false)}
+                className="mt-3 rounded-full px-5 py-3 text-center text-sm font-semibold"
+                style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
+              >
+                Apply Now
+              </Link>
+            </nav>
+          </Container>
+        </div>
+      ) : null}
+    </header>
+  );
+}
