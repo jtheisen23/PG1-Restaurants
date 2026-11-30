@@ -5,6 +5,11 @@
  * lost in the move. Each form is restricted to the PG1 Workspace domain and
  * records the submitter's address, which the old public Wix forms could not do.
  *
+ * ONE THING THIS CANNOT DO: Apps Script's Forms service has no method for
+ * adding a file upload question — Google's own documentation says to add that
+ * type by hand in the Form editor. Those questions are created here as text
+ * fields and listed at the end of the run so you know which ones to convert.
+ *
  * HOW TO RUN
  *   1. script.google.com -> New project, signed in as a @pg1restaurants.com user
  *   2. Paste this file over the default Code.gs, Save
@@ -27,6 +32,9 @@ var T = {
   choice: 'choice',
   upload: 'upload',
 };
+
+// Filled during a run: upload questions that need converting by hand.
+var MANUAL_UPLOADS = [];
 
 var FORMS = [
   {
@@ -293,6 +301,12 @@ function createAllForms() {
   Logger.log('===================== TO HERE =========================\n');
 
   Logger.log('Built ' + results.length + ' of ' + todo.length + ' forms into Drive folder "' + FOLDER_NAME + '".');
+
+  if (MANUAL_UPLOADS.length) {
+    Logger.log('\nAdd these as File upload questions by hand (Apps Script cannot create them).');
+    Logger.log('Open the form, add a File upload question with this title, then delete the text field:');
+    MANUAL_UPLOADS.forEach(function (m) { Logger.log('  - ' + m); });
+  }
   if (problems.length) {
     Logger.log('\nProblems:');
     problems.forEach(function (p) { Logger.log('  - ' + p); });
@@ -310,17 +324,13 @@ function addField_(form, f, spec, problems) {
   } else if (f.t === T.choice) {
     item = form.addMultipleChoiceItem().setChoiceValues(f.choices);
   } else if (f.t === T.upload) {
-    try {
-      item = form.addFileUploadItem();
-      item.setMaxFileSize(FormApp.FileUploadItemMaxFileSize.FILE_SIZE_10MB);
-      item.setMaxFiles(5);
-    } catch (e) {
-      // File uploads need a Workspace account with Drive available. Fall back
-      // to a text field so the form still works and nothing is silently lost.
-      problems.push(spec.title + ': file upload "' + f.q + '" unavailable, used a text field instead (' + e.message + ')');
-      item = form.addParagraphTextItem();
-      f.help = (f.help ? f.help + ' ' : '') + 'File uploads are unavailable on this form — email the file to your DO.';
-    }
+    // Apps Script cannot create a file upload question (no addFileUploadItem).
+    // Leave a clearly-labelled text field and report it, so the question is
+    // visible and convertible rather than silently missing.
+    item = form.addParagraphTextItem();
+    f.help = (f.help ? f.help + ' ' : '') +
+      'Attach the file by email for now — this question needs converting to a File upload in the Form editor.';
+    MANUAL_UPLOADS.push(spec.title + '  ->  "' + f.q + '"');
   } else {
     return;
   }
