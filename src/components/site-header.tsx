@@ -49,6 +49,27 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+
+            {/* Staff door. Separated and quieter than the public nav above —
+                it leads to a gated area, not part of the visitor journey. */}
+            <span
+              aria-hidden="true"
+              className="mx-2 h-4 w-px"
+              style={{ backgroundColor: "var(--line)" }}
+            />
+            <Link
+              href="/crew"
+              aria-current={pathname.startsWith("/crew") || pathname.startsWith("/manage") ? "page" : undefined}
+              className="rounded-full px-4 py-2 text-sm font-medium transition-colors hover:opacity-70"
+              style={{
+                color:
+                  pathname.startsWith("/crew") || pathname.startsWith("/manage")
+                    ? "var(--accent)"
+                    : "var(--fg-muted)",
+              }}
+            >
+              Crew
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -93,6 +114,14 @@ export function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
+              <Link
+                href="/crew"
+                onClick={() => setOpen(false)}
+                className="mt-1 rounded-lg px-2 py-3 text-base font-medium"
+                style={{ color: "var(--fg-muted)" }}
+              >
+                Crew
+              </Link>
               <Link
                 href="/careers/apply"
                 onClick={() => setOpen(false)}
