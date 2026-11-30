@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { brandBySlug, brands } from "@/content/site";
 import { Button, Card, Container, Eyebrow, Section } from "@/components/ui";
 import { Logo } from "@/components/logo";
+import { Avatar } from "@/components/avatar";
 
 export function generateStaticParams() {
   return brands.map((b) => ({ slug: b.slug }));
@@ -85,9 +86,12 @@ export default async function BrandPage({
               </h2>
               <ul className="mt-6 space-y-5">
                 {brand.team.map((person) => (
-                  <li key={person.name}>
-                    <p className="font-semibold">{person.name}</p>
-                    <p className="text-sm muted">{person.title}</p>
+                  <li key={person.name} className="flex items-center gap-4">
+                    <Avatar name={person.name} size={52} />
+                    <span>
+                      <span className="block font-semibold">{person.name}</span>
+                      <span className="block text-sm muted">{person.title}</span>
+                    </span>
                   </li>
                 ))}
               </ul>

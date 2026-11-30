@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { leadership, leadershipGroups } from "@/content/site";
 import { Container, Section, SectionHeading } from "@/components/ui";
+import { Avatar } from "@/components/avatar";
 
 export const metadata: Metadata = {
   title: "Leadership",
@@ -40,7 +41,8 @@ export default function LeadershipPage() {
                   className="p-6 outline-1 sm:p-7"
                   style={{ backgroundColor: "var(--bg-elev)", outlineColor: "var(--line)" }}
                 >
-                  <p className="text-lg font-semibold">{person.name}</p>
+                  <Avatar name={person.name} size={76} />
+                  <p className="mt-4 text-lg font-semibold">{person.name}</p>
                   <p className="mt-1 text-sm leading-snug muted">{person.title}</p>
                   <a
                     href={`mailto:${person.email}`}

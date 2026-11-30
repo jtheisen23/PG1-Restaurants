@@ -165,9 +165,9 @@ the ATS's own embed rather than maintaining two intake paths.
 
 ## What's not built yet
 
-1. **Photography.** Brand logos are in place, but there are still no food,
-   store or crew photos. That's the remaining visual gap, and the one that
-   would change the site most.
+1. **Photography.** Headshots drop into `public/team/` (see that folder's
+   README) and appear automatically — no code change. Food, store and crew
+   photography is still the remaining visual gap.
 2. **One remaining cross-domain address.** `tony@inspiredhc.com` is still on the
    leadership page, because replacing it means knowing whether a
    `@pg1restaurants.com` mailbox exists for him. Left working rather than
