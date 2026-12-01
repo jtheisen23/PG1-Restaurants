@@ -170,7 +170,7 @@ export const brands: Brand[] = [
         bio: "Davie operates and oversees development across New England and will play a key role in expanding Dave’s Hot Chicken into Virginia.",
       },
       { name: "Javier Moreno", title: "Director of Operations" },
-      { name: "Brendan Week", title: "Director of Training" },
+      { name: "Brendan Weeks", title: "Director of Training" },
     ],
   },
   {
