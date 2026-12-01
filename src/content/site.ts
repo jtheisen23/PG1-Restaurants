@@ -46,7 +46,7 @@ export const hqAddressLines = [
 export const story = {
   heading: "A multi-concept restaurant group built on people.",
   body: [
-    "PG1 Restaurants was founded in 2015 with a simple but powerful purpose: to build exceptional restaurant brands while developing exceptional people. What began with Jersey Mike’s Subs has grown into a multi-concept restaurant group, adding Dave’s Hot Chicken in 2025 and MÓGŪ Modern Chinese Kitchen in 2026.",
+    "PG1 Restaurants was founded in 2015 with a simple but powerful purpose: to build exceptional restaurant brands while developing exceptional people. What began with Jersey Mike’s Subs has grown into a multi-concept restaurant group, adding Dave’s Hot Chicken in 2025, then MÓGŪ Modern Chinese Kitchen and Dog Haus in 2026.",
     "More than anything, PG1 is committed to mentoring the next generation of restaurant leaders. We believe great brands are built by great people, and our greatest impact comes from coaching, developing, and empowering our teams to grow personally and professionally.",
     `With ${company.founders} founders and ${company.operatingPartners} operating partners, we are united by a shared belief that our success is measured not just by the restaurants we open, but by the leaders we build and the communities we serve.`,
   ],
@@ -127,8 +127,8 @@ export const brands: Brand[] = [
     accent: "brand-jm",
     logo: { src: "/logos/jersey-mikes.webp", width: 500, height: 364 },
     team: [
-      { name: "Dom Lopes", title: "Operating Partner", email: "dom@pg1restaurants.com" },
-      { name: "Delvin Kyle", title: "VP of Operations", email: "delvin@pg1restaurants.com" },
+      { name: "Dom Lopes", title: "Operating Partner / Vice President", email: "dom@pg1restaurants.com" },
+      { name: "Delvin Kyle", title: "Operating Partner / Vice President", email: "delvin@pg1restaurants.com" },
       { name: "Austin Wagoner", title: "VP of Operations", email: "austinw@pg1restaurants.com" },
       { name: "Thomas Yego", title: "Director of Operations", email: "thomas@pg1restaurants.com" },
       { name: "David Thalman", title: "Director of Operations", email: "david@pg1restaurants.com" },
@@ -161,34 +161,16 @@ export const brands: Brand[] = [
     team: [
       {
         name: "Tony Carter",
-        title: "Founder, Inspire DHC",
+        title: "Operating Partner",
         bio: "Tony began his journey at Jersey Mike’s, where he developed a passion for the restaurant industry and strong leadership skills. Today, he’s the proud owner and operator of Dave’s Hot Chicken, bringing bold flavors and entrepreneurial drive to every location.",
       },
       {
-        name: "Mookie Golden",
-        title: "Founder, Inspire DHC",
-        bio: "Mookie grew up working in restaurants, sparking a lifelong passion for the industry. Today, he owns and operates Jersey Mike’s, Dave’s Hot Chicken, and multiple other dining concepts.",
-      },
-      {
-        name: "Gordon Pannill",
-        title: "Founder, Inspire DHC",
-        bio: "Gordon entered the restaurant industry with a sharp business mindset and a drive for growth. He now owns Jersey Mike’s, Dave’s Hot Chicken, and other restaurant concepts.",
-      },
-      {
-        name: "Almerindo Graziano",
-        title: "Founder, Inspire DHC",
-        bio: "Al has opened Jersey Mike’s and is now passionate about expanding Dave’s Hot Chicken across New England. He’s driven by a love for introducing exciting food experiences to new markets.",
-      },
-      {
         name: "Davie Wick",
-        title: "Founder, Inspire DHC",
+        title: "Operating Partner",
         bio: "Davie operates and oversees development across New England and will play a key role in expanding Dave’s Hot Chicken into Virginia.",
       },
-      {
-        name: "Anne Goldman",
-        title: "Founder, Inspire DHC",
-        bio: "Anne is passionate about real estate and serves as a trusted expert for Dave’s Hot Chicken. She helps guide site selection and strategy with a keen eye for growth.",
-      },
+      { name: "Javier Moreno", title: "Director of Operations" },
+      { name: "Brendan Week", title: "Director of Training" },
     ],
   },
   {
@@ -213,11 +195,41 @@ export const brands: Brand[] = [
       height: 464,
     },
     team: [
-      { name: "Neal Elliott", title: "Brand President" },
+      { name: "Neal Elliott", title: "Operating Partner" },
       { name: "Luke Palumbo", title: "Director of Operations" },
     ],
   },
+  {
+    slug: "dog-haus",
+    name: "Dog Haus",
+    displayName: "Dog Haus",
+    since: 2026,
+    kind: "Hot dogs, sausages and burgers",
+    blurb:
+      "Joining the group in 2026. Craft hot dogs, sausages and burgers served on King's Hawaiian rolls, built for people who take casual food seriously.",
+    description: [
+      "Dog Haus joins the PG1 portfolio in 2026. It is a different kind of kitchen to anything else we run \u2014 hot dogs, sausages and burgers treated with the care most places reserve for the entr\u00e9e menu.",
+      "The standards do not change with the concept. We are looking for people who want to learn a craft, work fast without cutting corners, and be developed by operators who came up the same way.",
+    ],
+    orderUrl: "https://locations.doghaus.com/find-a-location",
+    careersUrl: "/careers/apply?brand=dog-haus",
+    accent: "brand-haus",
+    logo: {
+      src: "/logos/dog-haus.webp",
+      // The wordmark's "DOG" is pure black and vanishes on dark backgrounds.
+      darkSrc: "/logos/dog-haus-dark.webp",
+      width: 2000,
+      height: 338,
+    },
+  },
 ];
+
+/**
+ * Spelled-out brand count for headline copy. Derived, because "Three concepts"
+ * was still on the page after a fourth brand was added.
+ */
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+export const brandCountWord = COUNT_WORDS[brands.length] ?? String(brands.length);
 
 export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug);
 
@@ -229,7 +241,6 @@ export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug)
 export const leadership = [
   { name: "Mookie Golden", title: "Founder & CEO", email: "mookie@pg1restaurants.com", group: "Founders" },
   { name: "Cliff Brown", title: "Founder & President of PG1 — Jersey Mike’s", email: "cliff@pg1restaurants.com", group: "Founders" },
-  { name: "Tony Carter", title: "Founder & President of Dave’s Hot Chicken", email: "tony@inspiredhc.com", group: "Founders" },
   { name: "Gordon Pannill", title: "Founder", email: "gordon@pg1restaurants.com", group: "Founders" },
   { name: "Chris Daniels", title: "Founder", email: "chris@pg1restaurants.com", group: "Founders" },
   { name: "John Skeele", title: "Founder", email: "john@pg1restaurants.com", group: "Founders" },
@@ -242,6 +253,7 @@ export const leadership = [
   { name: "Andrea Reppert", title: "Controller", email: "andrea@pg1restaurants.com", group: "Leadership" },
   { name: "Crystal Campbell", title: "Director of Human Resources", email: "hr@pg1restaurants.com", group: "Leadership" },
   { name: "Carol Corwin", title: "Catering & Marketing", email: "catering@pg1restaurants.com", group: "Leadership" },
+  { name: "Anne Goldman", title: "Director of Real Estate", email: "anne@pg1restaurants.com", group: "Leadership" },
 ] as const;
 
 export const leadershipGroups = ["Founders", "Leadership"] as const;

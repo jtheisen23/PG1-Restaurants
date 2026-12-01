@@ -17,7 +17,7 @@ export default function LeadershipPage() {
           <SectionHeading
             eyebrow="Our people"
             title="Meet our leaders."
-            lede="Six founders, three operating partners, and a support center built to make the restaurants better."
+            lede="Six founders, four operating partners, and a support center built to make the restaurants better."
           />
         </Container>
       </div>
@@ -44,13 +44,17 @@ export default function LeadershipPage() {
                   <Avatar name={person.name} size={76} />
                   <p className="mt-4 text-lg font-semibold">{person.name}</p>
                   <p className="mt-1 text-sm leading-snug muted">{person.title}</p>
-                  <a
-                    href={`mailto:${person.email}`}
-                    className="mt-4 inline-block text-sm font-medium break-all hover:opacity-70"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    {person.email}
-                  </a>
+                  {/* Not everyone has a published address yet; omit the link
+                      rather than render a mailto that goes nowhere. */}
+                  {"email" in person && person.email ? (
+                    <a
+                      href={`mailto:${person.email}`}
+                      className="mt-4 inline-block text-sm font-medium break-all hover:opacity-70"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      {person.email}
+                    </a>
+                  ) : null}
                 </li>
               ))}
             </ul>

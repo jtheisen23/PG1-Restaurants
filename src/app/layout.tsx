@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | PG1 Restaurants",
   },
   description:
-    "PG1 Restaurants is a multi-concept restaurant group operating Jersey Mike's Subs, Dave's Hot Chicken and MÓGŪ Modern Chinese Kitchen, headquartered in Charlottesville, Virginia.",
+    "PG1 Restaurants is a multi-concept restaurant group operating Jersey Mike's Subs, Dave's Hot Chicken, MÓGŪ Modern Chinese Kitchen and Dog Haus, headquartered in Charlottesville, Virginia.",
   openGraph: {
     type: "website",
     siteName: company.name,

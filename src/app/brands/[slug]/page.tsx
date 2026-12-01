@@ -24,6 +24,7 @@ const accentVar: Record<string, string> = {
   "brand-jm": "var(--color-brand-jm)",
   "brand-dhc": "var(--color-brand-dhc)",
   "brand-mogu": "var(--color-brand-mogu)",
+  "brand-haus": "var(--color-brand-haus)",
 };
 
 export default async function BrandPage({
