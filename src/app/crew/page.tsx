@@ -10,12 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function CrewPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ denied?: string }>;
-}) {
-  const [session, { denied }] = await Promise.all([auth(), searchParams]);
+export default async function CrewPage() {
+  const session = await auth();
   const firstName = session?.user?.name?.split(" ")[0];
 
   return (
@@ -27,17 +23,6 @@ export default async function CrewPage({
       />
 
       <Section>
-        {denied === "manage" ? (
-          <p
-            className="mb-8 rounded-xl border p-4 text-sm leading-relaxed"
-            style={{ borderColor: "var(--accent)" }}
-            role="alert"
-          >
-            The management area is limited to Directors of Operations and above.
-            If you need access, contact your DO.
-          </p>
-        ) : null}
-
         <TileGrid>
           <Tile
             href="/crew/new-hire"
@@ -59,15 +44,15 @@ export default async function CrewPage({
           ))}
         </TileGrid>
 
-        {session?.user?.isManager ? (
-          <div className="mt-12">
-            <Tile
-              href="/manage"
-              title="Management →"
-              body="Store directory, vendor contacts, request forms and shared files."
-            />
-          </div>
-        ) : null}
+        {/* The Management area has its own shared password, so this is a
+            signpost rather than a permission check. */}
+        <div className="mt-12">
+          <Tile
+            href="/manage"
+            title="Management →"
+            body="Priorities, quick links, request forms, contacts and shared files. Asks for the management password."
+          />
+        </div>
 
         <div
           className="mt-12 flex items-center justify-between gap-4 border-t pt-6"

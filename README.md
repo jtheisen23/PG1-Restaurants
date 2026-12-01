@@ -36,28 +36,39 @@ protected route rewrites to `/locked` and renders nothing of the intranet.
 Verified — with no auth configured, all eight intranet routes return the locked
 page with zero content leakage.
 
-Two tiers:
+Two areas, two different doors:
 
-| Area | Who gets in |
-|---|---|
-| `/crew` | Anyone signing in with a Google account on a domain in `ALLOWED_EMAIL_DOMAINS` |
-| `/manage` | Same, and additionally listed in `MANAGER_EMAILS` (if that var is unset, any signed-in staff member qualifies) |
+| Area | Who gets in | How |
+|---|---|---|
+| `/crew` | Anyone with a Google account on a domain in `ALLOWED_EMAIL_DOMAINS` | Google Workspace SSO |
+| `/manage` | Anyone who knows `MANAGE_PASSWORD` | Shared password, as on the old Wix site |
+
+`/manage` deliberately does **not** use SSO. That was the owner's call, and it
+matches how the old site worked — but it is weaker, and worth being clear about:
+a shared password gives no record of who came in, cannot be revoked for one
+person, and leaks permanently once anyone passes it on. Rotating it locks
+everyone out at once. See `src/manage-gate.ts`.
+
+The unlock cookie is a signed, expiring token (HMAC-SHA256 over `AUTH_SECRET`,
+30 days), never the password itself, and is HttpOnly + SameSite=Lax + Secure in
+production. Changing `AUTH_SECRET` invalidates every outstanding token
+immediately — that is the fast way to kick everybody out.
 
 Domain enforcement happens in the `signIn` callback in `src/auth.ts`, not via
 Google's `hd` parameter — `hd` is a UI hint on the account chooser and is not a
 security control.
 
 Verified behaviour: signed out → redirect to `/signin` with a `callbackUrl`;
-non-manager → `/crew` renders but `/manage` redirects back with an explanation;
-manager → full access.
+no management cookie → `/manage/*` redirects to `/manage/unlock` with a
+`callbackUrl`; wrong password → the form re-renders with an error after a
+deliberate pause.
 
 ### Status: configured on the production deployment
 
 Google SSO is live on `pg1-restaurants.vercel.app`. `AUTH_GOOGLE_ID`,
 `AUTH_GOOGLE_SECRET` and `AUTH_SECRET` are set for production, preview and
-development. `ALLOWED_EMAIL_DOMAINS` is `pg1restaurants.com` and
-`MANAGER_EMAILS` is unset, so any signed-in staff member reaches both `/crew`
-and `/manage`.
+development. `ALLOWED_EMAIL_DOMAINS` is `pg1restaurants.com`, so any signed-in staff member
+reaches `/crew`. `/manage` is separate and needs `MANAGE_PASSWORD`.
 
 **Google matches redirect URIs exactly**, so a hostname only works once its
 callback is registered on the OAuth client. Production is registered. To sign
@@ -84,10 +95,10 @@ callback.
    sign in with legacy `valleysubsva.com` (the former Sub Valley domain) or
    `inspiredhc.com` accounts.
 
-`MANAGER_EMAILS` is a stopgap. The Workspace-native answer is a Google Group
-(`managers@pg1restaurants.com`) checked via the Admin SDK, which needs a service
-account with domain-wide delegation. Worth doing once the list stops fitting in
-an env var.
+The shared `MANAGE_PASSWORD` is the weak link. The Workspace-native answer is
+to put `/manage` behind SSO as well and check membership of a Google Group
+(`managers@pg1restaurants.com`) via the Admin SDK, which needs a service account
+with domain-wide delegation. Worth doing whenever the team is ready.
 
 ### Why the forms are Google Forms
 
@@ -214,7 +225,8 @@ the ATS's own embed rather than maintaining two intake paths.
 4. **Public store locations.** The intranet has all 51 store phone numbers, but
    no street addresses — the public site still links out to each brand's
    corporate locator. A proper locations page needs the addresses.
-5. **Group-based manager roles**, replacing `MANAGER_EMAILS` (see above).
+5. **Group-based manager roles**, replacing the shared `MANAGE_PASSWORD` (see
+   above).
 6. **Intranet navigation.** Intranet pages currently reuse the public site
    header, so staff see "Apply Now" while signed in. A dedicated intranet shell
    would be tidier.

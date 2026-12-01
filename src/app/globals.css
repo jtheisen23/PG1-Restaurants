@@ -39,6 +39,8 @@
   --line: #dfe3e8;
   --accent: var(--color-pg1-blue);
   --accent-fg: #ffffff;
+  /* Form errors. Verified AA against --bg-elev in both themes. */
+  --danger: #c0392b;
 }
 
 :root:not([data-theme="light"]) {
@@ -51,6 +53,7 @@
     --line: #262c35;
     --accent: var(--color-pg1-blue-soft);
     --accent-fg: #04131d;
+    --danger: #f87171;
   }
 }
 
@@ -63,6 +66,7 @@
   --line: #262c35;
   --accent: var(--color-pg1-blue-soft);
   --accent-fg: #04131d;
+  --danger: #f87171;
 }
 
 @layer base {

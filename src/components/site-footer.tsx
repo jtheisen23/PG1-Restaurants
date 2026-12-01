@@ -97,9 +97,14 @@ export function SiteFooter() {
               PG1 Restaurants is an independent franchisee and operator. Brand
               names are the property of their respective owners.
             </p>
-            <Link href="/crew" className="font-medium whitespace-nowrap hover:opacity-70">
-              Staff sign in
-            </Link>
+            <span className="flex flex-wrap items-center gap-4 whitespace-nowrap">
+              <Link href="/crew" className="font-medium hover:opacity-70">
+                Crew sign in
+              </Link>
+              <Link href="/manage" className="font-medium hover:opacity-70">
+                Management
+              </Link>
+            </span>
           </div>
         </div>
       </Container>

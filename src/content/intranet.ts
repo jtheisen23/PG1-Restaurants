@@ -379,3 +379,108 @@ export const systems = [
   { name: "Jersey Mike’s LMS", purpose: "Training and certifications", url: "http://jerseymikes.discoverlink.com" },
   { name: "Menu Test (Quizlet)", purpose: "Study the menu", url: "https://quizlet.com/87133042/jersey-mikes-subs-menu-test-flash-cards/" },
 ];
+
+/**
+ * The three operating priorities, carried over verbatim from the Management
+ * page on the old site (where they lived inside a flattened image).
+ */
+export const priorities = [
+  {
+    title: "Profitability",
+    body: "It goes without saying that profitability is key to our sustainability and growth. Let’s continue to leverage our strengths and optimize efficiencies while exploring new avenues for revenue generation. Together, we can ensure our financial health (strong EBITDA) remains robust and resilient.",
+  },
+  {
+    title: "Constant Training",
+    body: "Our commitment to constant improvement through training sets us apart. Investing in our team’s development equips us with the skills and knowledge needed to excel. Whether it’s our renowned 14-foot session training or fostering an atmosphere of unreasonable hospitality, let’s empower our staff to deliver exceptional experiences consistently.",
+  },
+  {
+    title: "Store and Staff Presentability",
+    body: "The first impression matters deeply. Maintaining impeccable store and staff presentability underscores our professionalism and dedication to excellence. From ensuring a uniform standard of appearance to radiating positivity every minute, let’s uphold our commitment to excellence down to the last detail.",
+  },
+];
+
+/** The "Quick Links" logo row from the old Management page, as named links. */
+export const quickLinks = [
+  {
+    name: "FLEXEPOS",
+    purpose: "Point of sale and store reporting",
+    url: "https://fms.flexepos.com/FlexeposWeb/login.seam?cid=43127&clr=true",
+  },
+  {
+    name: "Harri",
+    purpose: "Hiring, onboarding and employee records",
+    url: "https://harri.com/user/login",
+  },
+  {
+    name: "Teamworx",
+    purpose: "Scheduling and labour",
+    url: "https://www.ct-teamworx.com/",
+  },
+  {
+    name: "CrunchTime",
+    purpose: "Inventory, ordering and food cost",
+    url: "https://jerseymikes.net-chef.com/ncext/index.ct#dashboardMenu",
+  },
+  {
+    name: "Jersey Mike’s LMS",
+    purpose: "Training and certifications",
+    url: "http://jerseymikes.discoverlink.com",
+  },
+  {
+    name: "Behind the Counter",
+    purpose: "Jersey Mike’s franchisee portal",
+    url: "https://franchisee.jerseymikes.com/home.php",
+  },
+  {
+    name: "Steritech",
+    purpose: "Food safety audits and pest control",
+    url: "https://jerseymikessubs.steritech.com/#/sign-in?logged_out=1",
+  },
+  {
+    name: "SMG",
+    purpose: "Guest feedback reporting",
+    url: "https://reporting.smg.com/Index.aspx?caseKey=2B16B9BB-8B0B-4A4F-9F1E-800271EB8305",
+  },
+  {
+    name: "A Closer Look",
+    purpose: "Mystery shop results",
+    url: "https://clarity.a-closer-look.com/login?returnUrl=%2Fmystery-shopper-dashboard",
+  },
+];
+
+/** The two Drive folders linked straight from the old Management page. */
+export const managementFolders = [
+  {
+    name: "Blue Book Files",
+    body: "Operating standards and store blue book documents.",
+    url: "https://drive.google.com/drive/u/5/folders/1fxfJkHiam0A-VrG0zWoB86CnsXW-6jTJ",
+  },
+  {
+    name: "Operations",
+    body: "Day-to-day operations files, including the common mistakes guide.",
+    url: "https://drive.google.com/drive/u/5/folders/1e_iIu3UGRwA8P0H0Uch9wM8yvh_ynWJT",
+  },
+];
+
+/** Leadership reading list from the old Management page. */
+export const bookRecs = [
+  {
+    title: "Swim!",
+    subtitle:
+      "How a Shark, a Suckerfish, and a Parasite Teach You Leadership, Mentoring & Next Level Success",
+    author: "Walter Bond",
+    url: "https://www.amazon.com/Swim-Suckerfish-Parasite-Leadership-Mentoring/dp/1119573564",
+  },
+  {
+    title: "Cultivate",
+    subtitle: "The Six Non-Negotiable Traits of a Winning Team",
+    author: "Walter Bond & Antoinette Bond",
+    url: "https://www.amazon.com/Cultivate-Non-Negotiable-Traits-Winning-Team/dp/1119909112",
+  },
+  {
+    title: "Multi-Unit Leadership",
+    subtitle: "The 7 Stages of Building Profitable Stores Across Multiple Markets",
+    author: "Jim Sullivan",
+    url: "https://www.amazon.com/Multi-Unit-Leadership-Building-Profitable-Multiple/dp/0971584915",
+  },
+];
