@@ -19,7 +19,10 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
+            <h2
+              className="text-xs font-bold tracking-[0.18em] uppercase"
+              style={{ color: "var(--fg)" }}
+            >
               Headquarters
             </h2>
             <address className="mt-4 text-sm leading-relaxed not-italic muted">
@@ -39,7 +42,10 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
+            <h2
+              className="text-xs font-bold tracking-[0.18em] uppercase"
+              style={{ color: "var(--fg)" }}
+            >
               Explore
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -54,7 +60,10 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
+            <h2
+              className="text-xs font-bold tracking-[0.18em] uppercase"
+              style={{ color: "var(--fg)" }}
+            >
               Order
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
