@@ -241,7 +241,6 @@ export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug)
 export const leadership = [
   { name: "Mookie Golden", title: "Founder & CEO", email: "mookie@pg1restaurants.com", group: "Founders" },
   { name: "Cliff Brown", title: "Founder & President of PG1 — Jersey Mike’s", email: "cliff@pg1restaurants.com", group: "Founders" },
-  { name: "Tony Carter", title: "Operating Partner", email: "tony@inspiredhc.com", group: "Founders" },
   { name: "Gordon Pannill", title: "Founder", email: "gordon@pg1restaurants.com", group: "Founders" },
   { name: "Chris Daniels", title: "Founder", email: "chris@pg1restaurants.com", group: "Founders" },
   { name: "John Skeele", title: "Founder", email: "john@pg1restaurants.com", group: "Founders" },
@@ -254,7 +253,7 @@ export const leadership = [
   { name: "Andrea Reppert", title: "Controller", email: "andrea@pg1restaurants.com", group: "Leadership" },
   { name: "Crystal Campbell", title: "Director of Human Resources", email: "hr@pg1restaurants.com", group: "Leadership" },
   { name: "Carol Corwin", title: "Catering & Marketing", email: "catering@pg1restaurants.com", group: "Leadership" },
-  { name: "Anne Goldman", title: "Director of Real Estate", group: "Leadership" },
+  { name: "Anne Goldman", title: "Director of Real Estate", email: "anne@pg1restaurants.com", group: "Leadership" },
 ] as const;
 
 export const leadershipGroups = ["Founders", "Leadership"] as const;
