@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
+import { Fraunces } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { company } from "@/content/site";
 import "./globals.css";
+
+/**
+ * Headings only. Self-hosted by next/font at build time, so there is no
+ * third-party request and no layout shift. WONK is pinned to 0 and SOFT low,
+ * which keeps Fraunces sturdy rather than novelty.
+ */
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-fraunces",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.pg1restaurants.com"),
@@ -36,7 +49,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fraunces.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

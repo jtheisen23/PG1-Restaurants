@@ -4,10 +4,10 @@
    PG1 design tokens
    --------------------------------------------------------------- */
 @theme {
-  --color-ink: #16130f;
-  --color-ink-soft: #3b342c;
-  --color-cream: #fbf8f3;
-  --color-cream-2: #f3ede3;
+  --color-ink: #15181c;
+  --color-ink-soft: #343a44;
+  --color-paper: #f7f8f9;
+  --color-paper-2: #eef0f3;
   /* Sampled from the "1" in the PG1 logo. The soft variant is the same hue
      lightened for dark backgrounds. */
   --color-pg1-blue: #0a71b4;
@@ -19,46 +19,48 @@
   --color-brand-dhc: #d8232a;
   --color-brand-mogu: #8c5a9e;
 
+  /* Body stays on the system stack: SF Pro and Segoe UI are excellent at text
+     sizes and cost nothing. Headings use a real face, since a system serif
+     resolves to a different typeface on every platform. */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
-    "Times New Roman", serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 
   --radius-xl2: 1.25rem;
 }
 
 /* Semantic surface tokens, flipped for dark mode. */
 :root {
-  --bg: var(--color-cream);
+  --bg: var(--color-paper);
   --bg-elev: #ffffff;
-  --bg-sunk: var(--color-cream-2);
+  --bg-sunk: var(--color-paper-2);
   --fg: var(--color-ink);
-  --fg-muted: #5c5346;
-  --line: #e2d9ca;
+  --fg-muted: #596170;
+  --line: #dfe3e8;
   --accent: var(--color-pg1-blue);
   --accent-fg: #ffffff;
 }
 
 :root:not([data-theme="light"]) {
   @media (prefers-color-scheme: dark) {
-    --bg: #110f0d;
-    --bg-elev: #1b1813;
-    --bg-sunk: #0b0a09;
-    --fg: #f6f1e8;
-    --fg-muted: #a79c8c;
-    --line: #322c24;
+    --bg: #0e1014;
+    --bg-elev: #171a20;
+    --bg-sunk: #090b0e;
+    --fg: #eef1f5;
+    --fg-muted: #98a1ae;
+    --line: #262c35;
     --accent: var(--color-pg1-blue-soft);
     --accent-fg: #04131d;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #110f0d;
-  --bg-elev: #1b1813;
-  --bg-sunk: #0b0a09;
-  --fg: #f6f1e8;
-  --fg-muted: #a79c8c;
-  --line: #322c24;
+  --bg: #0e1014;
+  --bg-elev: #171a20;
+  --bg-sunk: #090b0e;
+  --fg: #eef1f5;
+  --fg-muted: #98a1ae;
+  --line: #262c35;
   --accent: var(--color-pg1-blue-soft);
   --accent-fg: #04131d;
 }
@@ -109,8 +111,12 @@
 @utility display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  /* WONK 0 keeps the quirky alternates off; SOFT 0 keeps terminals crisp.
+     Optical sizing is left on auto so large headings get the display cut. */
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
 }
 
 @utility muted {

@@ -12,42 +12,79 @@ import { Logo } from "@/components/logo";
 function Hero() {
   return (
     <div className="relative overflow-hidden border-b" style={{ borderColor: "var(--line)" }}>
-      <div
-        aria-hidden="true"
-        className="grain-layer pointer-events-none absolute inset-0"
-      />
+      <div aria-hidden="true" className="grain-layer pointer-events-none absolute inset-0" />
       <Container className="relative">
-        <div className="py-20 sm:py-28 lg:py-36">
-          <Eyebrow>Charlottesville, Virginia · Since {company.founded}</Eyebrow>
-          <h1 className="display max-w-3xl text-[clamp(2.5rem,7vw,5rem)]">
-            We build exceptional brands by developing exceptional people.
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed muted sm:text-xl">
-            A multi-concept restaurant group operating {brands.length} brands — and
-            mentoring the next generation of restaurant leaders.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Button href="/careers">Join the team</Button>
-            <Button href="/brands" variant="outline">
-              Our brands
-            </Button>
+        <div className="grid items-start gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-28">
+          <div>
+            <Eyebrow>Charlottesville, Virginia · Since {company.founded}</Eyebrow>
+            <h1 className="display text-[clamp(2.5rem,6vw,4.5rem)]">
+              We build exceptional brands by developing exceptional people.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed muted">
+              A multi-concept restaurant group operating {brands.length} brands — and
+              mentoring the next generation of restaurant leaders.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Button href="/careers">Join the team</Button>
+              <Button href="/brands" variant="outline">
+                Our brands
+              </Button>
+            </div>
           </div>
 
-          <dl className="mt-16 grid max-w-2xl grid-cols-2 gap-8 sm:grid-cols-3">
-            {[
-              { k: brands.length, v: "Restaurant brands" },
-              { k: company.founders, v: "Founders" },
-              { k: company.operatingPartners, v: "Operating partners" },
-            ].map((s) => (
-              <div key={s.v}>
-                <dt className="display text-4xl sm:text-5xl" style={{ color: "var(--accent)" }}>
-                  {s.k}
-                </dt>
-                <dd className="mt-1 text-sm muted">{s.v}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* The portfolio itself, rather than empty space. Each mark links
+              through to its brand page. */}
+          <div className="lg:pt-10">
+            <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
+              The brands we operate
+            </h2>
+            <ul className="mt-5">
+              {brands.map((brand) => (
+                <li key={brand.slug}>
+                  <Link
+                    href={`/brands/${brand.slug}`}
+                    className="flex items-center gap-5 border-t py-5 transition-opacity hover:opacity-70"
+                    style={{ borderColor: "var(--line)" }}
+                  >
+                    <span className="flex h-11 w-20 shrink-0 items-center">
+                      <Logo
+                        asset={brand.logo}
+                        alt={`${brand.name} logo`}
+                        className="max-h-11 w-auto max-w-20 object-contain"
+                      />
+                    </span>
+                    {/* Name and year only — the kind line belongs to the brand
+                        cards further down, and repeating it read as duplication. */}
+                    <span className="min-w-0 flex-1 font-semibold">
+                      {brand.displayName}
+                    </span>
+                    <span className="shrink-0 text-xs font-semibold tracking-[0.14em] uppercase muted">
+                      {brand.since}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
+
+        <dl
+          className="grid grid-cols-2 gap-8 border-t py-10 sm:grid-cols-3 lg:py-12"
+          style={{ borderColor: "var(--line)" }}
+        >
+          {[
+            { k: brands.length, v: "Restaurant brands" },
+            { k: company.founders, v: "Founders" },
+            { k: company.operatingPartners, v: "Operating partners" },
+          ].map((s) => (
+            <div key={s.v}>
+              <dt className="display text-4xl sm:text-5xl" style={{ color: "var(--accent)" }}>
+                {s.k}
+              </dt>
+              <dd className="mt-1 text-sm muted">{s.v}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </div>
   );
@@ -146,20 +183,20 @@ function Values() {
       <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-3"
         style={{ borderColor: "var(--line)", backgroundColor: "var(--line)" }}
       >
-        {coreValues.map((value, i) => (
+        {coreValues.map((value) => (
           <div
             key={value.title}
             className="p-7 sm:p-8"
             style={{ backgroundColor: "var(--bg-elev)" }}
           >
+            {/* A mark, not a number. These are six values held at once, not a
+                sequence, and 01-06 implied an order that does not exist. */}
             <span
-              className="display text-2xl"
-              style={{ color: "var(--accent)" }}
               aria-hidden="true"
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-4 text-lg font-semibold">{value.title}</h3>
+              className="block h-0.5 w-8 rounded-full"
+              style={{ backgroundColor: "var(--accent)" }}
+            />
+            <h3 className="mt-5 text-lg font-semibold">{value.title}</h3>
             <p className="mt-2.5 text-sm leading-relaxed muted">{value.body}</p>
           </div>
         ))}
