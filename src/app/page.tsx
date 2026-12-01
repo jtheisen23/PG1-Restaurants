@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  brandCountWord,
   brands,
   company,
   coreValues,
@@ -95,7 +96,7 @@ function Brands() {
     <Section id="brands">
       <SectionHeading
         eyebrow="Our brands"
-        title="Three concepts, one standard."
+        title={`${brandCountWord} concepts, one standard.`}
         lede="Different food, different rooms, different energy. The same commitment to execution and to the people who deliver it."
       />
 

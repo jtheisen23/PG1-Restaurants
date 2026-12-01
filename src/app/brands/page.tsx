@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { brands } from "@/content/site";
+import { brandCountWord, brands } from "@/content/site";
 import { Button, Card, Container, Section, SectionHeading } from "@/components/ui";
 import { Logo } from "@/components/logo";
 
@@ -17,7 +17,7 @@ export default function BrandsPage() {
         <Container>
           <SectionHeading
             eyebrow="Our brands"
-            title="Three concepts, one standard."
+            title={`${brandCountWord} concepts, one standard.`}
             lede="We grow deliberately. Each brand earns its place by fitting the way we operate and the people we develop."
           />
         </Container>
