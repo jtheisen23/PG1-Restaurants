@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces } from "next/font/google";
+import { Source_Serif_4 } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { company } from "@/content/site";
@@ -7,14 +7,17 @@ import "./globals.css";
 
 /**
  * Headings only. Self-hosted by next/font at build time, so there is no
- * third-party request and no layout shift. WONK is pinned to 0 and SOFT low,
- * which keeps Fraunces sturdy rather than novelty.
+ * third-party request and no layout shift.
+ *
+ * Source Serif 4 replaced Fraunces, whose J has a heavy ball terminal that
+ * drops below the baseline — distracting in a brand name like "Jersey Mike's",
+ * which is exactly where it appeared most.
  */
-const fraunces = Fraunces({
+const displayFont = Source_Serif_4({
   subsets: ["latin"],
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
-  variable: "--font-fraunces",
+  axes: ["opsz"],
+  variable: "--font-display-face",
 });
 
 export const metadata: Metadata = {
@@ -49,7 +52,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={fraunces.variable} suppressHydrationWarning>
+    <html lang="en" className={displayFont.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

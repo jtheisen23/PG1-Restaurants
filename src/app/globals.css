@@ -24,7 +24,7 @@
      resolves to a different typeface on every platform. */
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-display-face), Georgia, "Times New Roman", serif;
 
   --radius-xl2: 1.25rem;
 }
@@ -111,9 +111,7 @@
 @utility display {
   font-family: var(--font-display);
   font-weight: 400;
-  /* WONK 0 keeps the quirky alternates off; SOFT 0 keeps terminals crisp.
-     Optical sizing is left on auto so large headings get the display cut. */
-  font-variation-settings: "SOFT" 0, "WONK" 0;
+  /* Optical sizing on, so large headings get the display cut. */
   font-optical-sizing: auto;
   letter-spacing: -0.015em;
   line-height: 1.05;

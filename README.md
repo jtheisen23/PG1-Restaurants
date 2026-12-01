@@ -168,14 +168,20 @@ the ATS's own embed rather than maintaining two intake paths.
   catch the first. The visible image carries the alt text; the hidden twin is
   `aria-hidden` so screen readers don't hear the name twice.
 
-- **Headings use Fraunces**, self-hosted by `next/font` at build time — no
+- **Headings use Source Serif 4**, self-hosted by `next/font` at build time — no
   third-party request for visitors and no layout shift. It replaced a system
   serif stack that resolved to a different typeface on every platform (Iowan
   Old Style on macOS, Palatino Linotype on Windows, Georgia elsewhere), so the
-  site looked materially different depending on the machine. Its WONK axis is
-  pinned to 0 and SOFT to 0, which keeps it sturdy rather than novelty.
-  Body text stays on the system stack, where SF Pro and Segoe UI are excellent
-  and cost nothing.
+  site looked materially different depending on the machine. Fraunces was tried
+  first and rejected: its J has a heavy ball terminal that drops below the
+  baseline, which is distracting in "Jersey Mike's" — the place it appeared
+  most. Body text stays on the system stack, where SF Pro and Segoe UI are
+  excellent and cost nothing.
+- **Team photos render at quality 90**, not the default 75, which needs
+  `images.qualities` in `next.config.ts` on Next 16. The sources are already
+  compressed, so re-encoding them at 75 compounded the artifacts. Half of them
+  are 400x400 or smaller; that resolution, not the code, is the remaining
+  limit on how sharp they can look.
 - **Neutrals are cool**, not warm. They were picked to sit with the original
   ember accent; against the logo blue a warm cream read as a mismatch. Every
   pairing was re-checked against WCAG AA after the shift — worst case 4.56:1.

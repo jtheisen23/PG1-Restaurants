@@ -108,8 +108,8 @@ export const newHire = {
     "Be a shark, make success come your way",
     "Be an important part of PG1 Restaurants",
     "When a problem comes your way, solve it with the best possible solution, and then move on",
-    "Look for ways to make things happen, never for the excuses why they can't",
-    "Consistently strive to be the high point in each customer's day",
+    "Look for ways to make things happen, never for the excuses why they can’t",
+    "Consistently strive to be the high point in each customer’s day",
   ],
 };
 
@@ -243,11 +243,11 @@ export const forms: IntranetForm[] = [
 
 export const maintenance = {
   portal: "https://app.getmaintainx.com/request-portal/e67667d5-018b-4491-a22f-6d9a4ecee0f4",
-  note: "Use the store manager's PG1 email when submitting. If you are an assistant, don't use your own — list your DO if there is no store manager.",
+  note: "Use the store manager’s PG1 email when submitting. If you are an assistant, don’t use your own — list your DO if there is no store manager.",
   urgent: { name: "Terry", phone: "(540) 836-6926" },
 };
 
-/** Where to send things that don't have a form. Verbatim from the live site. */
+/** Where to send things that don’t have a form. Verbatim from the live site. */
 export const emailRouting = [
   {
     to: "mason@pg1restaurants.com",
@@ -289,7 +289,7 @@ export const stores: Store[] = [
   { number: "3246", name: "Pfafftown", phone: "(336) 923-7087" },
   { number: "3248", name: "Forest City", phone: "(828) 382-4044" },
   { number: "3258", name: "Elkin", phone: "(336) 530-0992" },
-  { number: "3271", name: "Peter's Creek", phone: "(336) 283-4788" },
+  { number: "3271", name: "Peter’s Creek", phone: "(336) 283-4788" },
   { number: "3273", name: "King", phone: "(336) 296-3275" },
   { number: "3277", name: "Ashboro", phone: "(336) 308-0560" },
   { number: "4043", name: "Gunbarrel", phone: "(423) 386-5133" },
@@ -331,7 +331,7 @@ export type Vendor = { name: string; phone?: string; email?: string; note?: stri
 
 /** Third-party and internal support contacts, verbatim from the live site. */
 export const vendors: Vendor[] = [
-  { name: "Jersey Mike's Help Desk", phone: "(877) 589-5667", email: "support@jerseymikes.com" },
+  { name: "Jersey Mike’s Help Desk", phone: "(877) 589-5667", email: "support@jerseymikes.com" },
   { name: "JM POS Support", phone: "(877) 589-5667" },
   { name: "DoorDash", phone: "(855) 222-8111", email: "national@doordash.com" },
   { name: "GrubHub — real-time issues", phone: "(877) 585-1085", email: "help_me@grubhub.com" },
@@ -351,7 +351,7 @@ export const vendors: Vendor[] = [
 ];
 
 /**
- * Shared files. These are Google Drive links, already restricted by Drive's own
+ * Shared files. These are Google Drive links, already restricted by Drive’s own
  * permissions — this page just indexes them.
  */
 export const driveResources = [
@@ -376,6 +376,6 @@ export const driveResources = [
 export const systems = [
   { name: "Paychex Flex", purpose: "Payroll, paystubs, tax info", url: "https://login.flex.paychex.com/login_static/UsernameOnly.html" },
   { name: "MaintainX", purpose: "Maintenance requests", url: "https://app.getmaintainx.com/auth/login" },
-  { name: "Jersey Mike's LMS", purpose: "Training and certifications", url: "http://jerseymikes.discoverlink.com" },
+  { name: "Jersey Mike’s LMS", purpose: "Training and certifications", url: "http://jerseymikes.discoverlink.com" },
   { name: "Menu Test (Quizlet)", purpose: "Study the menu", url: "https://quizlet.com/87133042/jersey-mikes-subs-menu-test-flash-cards/" },
 ];

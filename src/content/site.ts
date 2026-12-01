@@ -46,7 +46,7 @@ export const hqAddressLines = [
 export const story = {
   heading: "A multi-concept restaurant group built on people.",
   body: [
-    "PG1 Restaurants was founded in 2015 with a simple but powerful purpose: to build exceptional restaurant brands while developing exceptional people. What began with Jersey Mike's Subs has grown into a multi-concept restaurant group, adding Dave's Hot Chicken in 2025 and MÓGŪ Modern Chinese Kitchen in 2026.",
+    "PG1 Restaurants was founded in 2015 with a simple but powerful purpose: to build exceptional restaurant brands while developing exceptional people. What began with Jersey Mike’s Subs has grown into a multi-concept restaurant group, adding Dave’s Hot Chicken in 2025 and MÓGŪ Modern Chinese Kitchen in 2026.",
     "More than anything, PG1 is committed to mentoring the next generation of restaurant leaders. We believe great brands are built by great people, and our greatest impact comes from coaching, developing, and empowering our teams to grow personally and professionally.",
     `With ${company.founders} founders and ${company.operatingPartners} operating partners, we are united by a shared belief that our success is measured not just by the restaurants we open, but by the leaders we build and the communities we serve.`,
   ],
@@ -72,7 +72,7 @@ export const coreValues = [
   },
   {
     title: "Spirit of Giving, Give to Give",
-    body: "We give because it's right, not because of what comes back. Our communities are partners, not markets.",
+    body: "We give because it’s right, not because of what comes back. Our communities are partners, not markets.",
   },
   {
     title: "Operate with Compassion and Integrity",
@@ -112,14 +112,14 @@ export type Brand = {
 export const brands: Brand[] = [
   {
     slug: "jersey-mikes",
-    name: "Jersey Mike's Subs",
-    displayName: "Jersey Mike's",
+    name: "Jersey Mike’s Subs",
+    displayName: "Jersey Mike’s",
     since: 2015,
     kind: "Subs, made the way they should be",
     blurb:
       "The brand PG1 was built on. Authentic subs, sliced fresh, served by teams that treat hospitality as a craft.",
     description: [
-      "Jersey Mike's is where PG1 started, and it remains the backbone of the group. Our stores are run by operators who came up through the business and now develop the next group coming up behind them.",
+      "Jersey Mike’s is where PG1 started, and it remains the backbone of the group. Our stores are run by operators who came up through the business and now develop the next group coming up behind them.",
       "We are looking for team players who are easy going, outgoing and friendly, who love to work in a fast-paced, fun environment, and who are always willing to learn more.",
     ],
     orderUrl: "https://www.jerseymikes.com/locations",
@@ -144,15 +144,15 @@ export const brands: Brand[] = [
   },
   {
     slug: "daves-hot-chicken",
-    name: "Dave's Hot Chicken",
-    displayName: "Dave's Hot Chicken",
+    name: "Dave’s Hot Chicken",
+    displayName: "Dave’s Hot Chicken",
     since: 2025,
     kind: "Nashville-style hot chicken",
     blurb:
       "Added in 2025. Tenders and sliders with heat levels from no-spice to reaper, and a crew that brings the energy to match.",
     description: [
-      "Dave's Hot Chicken joined the PG1 portfolio in 2025, operated in partnership with Inspired Hospitality Collective.",
-      "It's loud, fast, and built for people who like a room with energy in it. The standards are the same ones we hold everywhere: clean execution, real hospitality, and operators who develop their teams.",
+      "Dave’s Hot Chicken joined the PG1 portfolio in 2025, operated in partnership with Inspired Hospitality Collective.",
+      "It’s loud, fast, and built for people who like a room with energy in it. The standards are the same ones we hold everywhere: clean execution, real hospitality, and operators who develop their teams.",
     ],
     orderUrl: "https://daveshotchicken.com/locations/",
     careersUrl: "/careers/apply?brand=daves-hot-chicken",
@@ -162,32 +162,32 @@ export const brands: Brand[] = [
       {
         name: "Tony Carter",
         title: "Founder, Inspire DHC",
-        bio: "Tony began his journey at Jersey Mike's, where he developed a passion for the restaurant industry and strong leadership skills. Today, he's the proud owner and operator of Dave's Hot Chicken, bringing bold flavors and entrepreneurial drive to every location.",
+        bio: "Tony began his journey at Jersey Mike’s, where he developed a passion for the restaurant industry and strong leadership skills. Today, he’s the proud owner and operator of Dave’s Hot Chicken, bringing bold flavors and entrepreneurial drive to every location.",
       },
       {
         name: "Mookie Golden",
         title: "Founder, Inspire DHC",
-        bio: "Mookie grew up working in restaurants, sparking a lifelong passion for the industry. Today, he owns and operates Jersey Mike's, Dave's Hot Chicken, and multiple other dining concepts.",
+        bio: "Mookie grew up working in restaurants, sparking a lifelong passion for the industry. Today, he owns and operates Jersey Mike’s, Dave’s Hot Chicken, and multiple other dining concepts.",
       },
       {
         name: "Gordon Pannill",
         title: "Founder, Inspire DHC",
-        bio: "Gordon entered the restaurant industry with a sharp business mindset and a drive for growth. He now owns Jersey Mike's, Dave's Hot Chicken, and other restaurant concepts.",
+        bio: "Gordon entered the restaurant industry with a sharp business mindset and a drive for growth. He now owns Jersey Mike’s, Dave’s Hot Chicken, and other restaurant concepts.",
       },
       {
         name: "Almerindo Graziano",
         title: "Founder, Inspire DHC",
-        bio: "Al has opened Jersey Mike's and is now passionate about expanding Dave's Hot Chicken across New England. He's driven by a love for introducing exciting food experiences to new markets.",
+        bio: "Al has opened Jersey Mike’s and is now passionate about expanding Dave’s Hot Chicken across New England. He’s driven by a love for introducing exciting food experiences to new markets.",
       },
       {
         name: "Davie Wick",
         title: "Founder, Inspire DHC",
-        bio: "Davie operates and oversees development across New England and will play a key role in expanding Dave's Hot Chicken into Virginia.",
+        bio: "Davie operates and oversees development across New England and will play a key role in expanding Dave’s Hot Chicken into Virginia.",
       },
       {
         name: "Anne Goldman",
         title: "Founder, Inspire DHC",
-        bio: "Anne is passionate about real estate and serves as a trusted expert for Dave's Hot Chicken. She helps guide site selection and strategy with a keen eye for growth.",
+        bio: "Anne is passionate about real estate and serves as a trusted expert for Dave’s Hot Chicken. She helps guide site selection and strategy with a keen eye for growth.",
       },
     ],
   },
@@ -200,8 +200,8 @@ export const brands: Brand[] = [
     blurb:
       "Our newest concept, opening in 2026. A fresh take on the classics — bold flavors, fresh food, memorable experiences.",
     description: [
-      "We're bringing a fresh take to the classics, and we're looking for great people to be part of it. At MÓGŪ, it takes a team to make bold flavors, fresh food, and memorable experiences happen every day.",
-      "Great food starts with great people. From the kitchen to the front of house, our team brings the energy, care, and attention to detail that make every MÓGŪ experience special. If you're ready to learn, grow, and do things a little differently, there's a place for you here.",
+      "We’re bringing a fresh take to the classics, and we’re looking for great people to be part of it. At MÓGŪ, it takes a team to make bold flavors, fresh food, and memorable experiences happen every day.",
+      "Great food starts with great people. From the kitchen to the front of house, our team brings the energy, care, and attention to detail that make every MÓGŪ experience special. If you’re ready to learn, grow, and do things a little differently, there’s a place for you here.",
     ],
     orderUrl: "https://orderonline.moguchinese.com/",
     careersUrl: "/careers/apply?brand=mogu",
@@ -228,8 +228,8 @@ export const brandBySlug = (slug: string) => brands.find((b) => b.slug === slug)
  */
 export const leadership = [
   { name: "Mookie Golden", title: "Founder & CEO", email: "mookie@pg1restaurants.com", group: "Founders" },
-  { name: "Cliff Brown", title: "Founder & President of PG1 — Jersey Mike's", email: "cliff@pg1restaurants.com", group: "Founders" },
-  { name: "Tony Carter", title: "Founder & President of Dave's Hot Chicken", email: "tony@inspiredhc.com", group: "Founders" },
+  { name: "Cliff Brown", title: "Founder & President of PG1 — Jersey Mike’s", email: "cliff@pg1restaurants.com", group: "Founders" },
+  { name: "Tony Carter", title: "Founder & President of Dave’s Hot Chicken", email: "tony@inspiredhc.com", group: "Founders" },
   { name: "Gordon Pannill", title: "Founder", email: "gordon@pg1restaurants.com", group: "Founders" },
   { name: "Chris Daniels", title: "Founder", email: "chris@pg1restaurants.com", group: "Founders" },
   { name: "John Skeele", title: "Founder", email: "john@pg1restaurants.com", group: "Founders" },
@@ -246,7 +246,7 @@ export const leadership = [
 
 export const leadershipGroups = ["Founders", "Leadership"] as const;
 
-/** Verbatim from the live Jersey Mike's careers page. */
+/** Verbatim from the live Jersey Mike’s careers page. */
 export const lookingFor = [
   "Are easy going, outgoing and friendly",
   "Love to work in a fast-paced, fun environment",

@@ -23,6 +23,7 @@ export function Avatar({
         alt={`${name}, PG1 Restaurants`}
         width={size * 2}
         height={size * 2}
+        quality={90}
         className={`rounded-full object-cover ${className}`}
         style={{ width: size, height: size }}
       />
