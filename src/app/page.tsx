@@ -74,9 +74,9 @@ function Hero() {
           style={{ borderColor: "var(--line)" }}
         >
           {[
-            { k: brands.length, v: "Restaurant brands" },
-            { k: company.founders, v: "Founders" },
-            { k: company.operatingPartners, v: "Operating partners" },
+            { k: brands.length, v: "Brands" },
+            { k: company.restaurants, v: "Restaurants" },
+            { k: company.employees, v: "Employees" },
           ].map((s) => (
             <div key={s.v} className="text-center">
               <dt className="display text-4xl sm:text-5xl" style={{ color: "var(--accent)" }}>

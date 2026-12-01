@@ -25,7 +25,11 @@ export const company = {
   phone: "(434) 235-9754",
   phoneHref: "+14342359754",
   founders: 6,
-  operatingPartners: 3,
+  // Dom Lopes, Delvin Kyle, Tony Carter, Davie Wick.
+  operatingPartners: 4,
+  // Group-wide headline figures. Strings, since they carry the "+".
+  restaurants: "70+",
+  employees: "1,000+",
 } as const;
 
 /** The PG1 group mark. Black lettering, so it needs a dark-mode variant. */
@@ -170,7 +174,7 @@ export const brands: Brand[] = [
         bio: "Davie operates and oversees development across New England and will play a key role in expanding Dave’s Hot Chicken into Virginia.",
       },
       { name: "Javier Moreno", title: "Director of Operations" },
-      { name: "Brendan Week", title: "Director of Training" },
+      { name: "Brendan Weeks", title: "Director of Training" },
     ],
   },
   {
