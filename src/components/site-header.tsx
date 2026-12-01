@@ -8,6 +8,12 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Container } from "./ui";
 
+/** Gated areas: Crew signs in with Google, Management uses a shared password. */
+const staffNav = [
+  { href: "/crew", label: "Crew" },
+  { href: "/manage", label: "Management" },
+];
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -50,26 +56,27 @@ export function SiteHeader() {
               );
             })}
 
-            {/* Staff door. Separated and quieter than the public nav above —
-                it leads to a gated area, not part of the visitor journey. */}
+            {/* Staff doors. Separated and quieter than the public nav above —
+                they lead to gated areas, not part of the visitor journey. */}
             <span
               aria-hidden="true"
               className="mx-2 h-4 w-px"
               style={{ backgroundColor: "var(--line)" }}
             />
-            <Link
-              href="/crew"
-              aria-current={pathname.startsWith("/crew") || pathname.startsWith("/manage") ? "page" : undefined}
-              className="rounded-full px-4 py-2 text-sm font-medium transition-colors hover:opacity-70"
-              style={{
-                color:
-                  pathname.startsWith("/crew") || pathname.startsWith("/manage")
-                    ? "var(--accent)"
-                    : "var(--fg-muted)",
-              }}
-            >
-              Crew
-            </Link>
+            {staffNav.map((item) => {
+              const active = pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className="rounded-full px-4 py-2 text-sm font-medium transition-colors hover:opacity-70"
+                  style={{ color: active ? "var(--accent)" : "var(--fg-muted)" }}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -114,14 +121,17 @@ export function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/crew"
-                onClick={() => setOpen(false)}
-                className="mt-1 rounded-lg px-2 py-3 text-base font-medium"
-                style={{ color: "var(--fg-muted)" }}
-              >
-                Crew
-              </Link>
+              {staffNav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="mt-1 rounded-lg px-2 py-3 text-base font-medium"
+                  style={{ color: "var(--fg-muted)" }}
+                >
+                  {item.label}
+                </Link>
+              ))}
               <Link
                 href="/careers/apply"
                 onClick={() => setOpen(false)}
