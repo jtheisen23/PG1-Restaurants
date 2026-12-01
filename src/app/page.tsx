@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   brandCountWord,
@@ -88,6 +89,32 @@ function Hero() {
         </dl>
       </Container>
     </div>
+  );
+}
+
+function Wins() {
+  return (
+    <Section>
+      <SectionHeading
+        eyebrow="Our people"
+        title="We measure success through our team’s accomplishments."
+      />
+      <figure className="mt-10">
+        <div
+          className="overflow-hidden rounded-2xl border"
+          style={{ borderColor: "var(--line)", backgroundColor: "#ffffff" }}
+        >
+          <Image
+            src="/wins-board.webp"
+            alt="A whiteboard listing team milestones: babies welcomed, houses and cars bought, high school graduations, crew who became store operators, and over $100,000 raised for local charities in 2024."
+            width={2400}
+            height={968}
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            className="h-auto w-full"
+          />
+        </div>
+      </figure>
+    </Section>
   );
 }
 
@@ -264,6 +291,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Wins />
       <Brands />
       <Story />
       <Values />
