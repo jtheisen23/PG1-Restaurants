@@ -9,6 +9,8 @@ import { NextResponse } from "next/server";
  *
  * Configure ONE of:
  *   APPLICATIONS_WEBHOOK_URL  — POST the JSON payload anywhere (ATS, Zapier, Make)
+ *                               (+ optional APPLICATIONS_WEBHOOK_SECRET, sent in
+ *                               the body, for endpoints that cannot read headers)
  *   RESEND_API_KEY + APPLICATIONS_TO_EMAIL (+ optional APPLICATIONS_FROM_EMAIL)
  */
 
@@ -83,12 +85,37 @@ export async function POST(request: Request) {
   const toEmail = process.env.APPLICATIONS_TO_EMAIL;
 
   if (webhook) {
+    const secret = process.env.APPLICATIONS_WEBHOOK_SECRET;
     const res = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, receivedAt: new Date().toISOString() }),
+      body: JSON.stringify({
+        ...data,
+        receivedAt: new Date().toISOString(),
+        // Google Apps Script cannot read custom request headers in doPost,
+        // so a shared secret has to travel in the body. Omitted when unset,
+        // which keeps generic webhooks (Zapier, Make) working unchanged.
+        ...(secret ? { secret } : {}),
+      }),
     });
-    if (!res.ok) {
+
+    // Apps Script's ContentService answers 200 even when the script throws,
+    // so the status alone cannot be trusted. If the body is JSON and says
+    // ok:false, treat it as a failure. Anything else falls back to the
+    // status code, so webhooks that return arbitrary bodies still work.
+    const body = await res.text().catch(() => "");
+    let reported: unknown = null;
+    try {
+      reported = JSON.parse(body);
+    } catch {
+      // not JSON — judge on status alone
+    }
+    const rejected =
+      typeof reported === "object" &&
+      reported !== null &&
+      (reported as { ok?: unknown }).ok === false;
+
+    if (!res.ok || rejected) {
       return NextResponse.json(
         { error: "We couldn't submit your application. Please try again." },
         { status: 502 },
