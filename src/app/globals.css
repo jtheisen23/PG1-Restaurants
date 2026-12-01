@@ -110,7 +110,9 @@
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
+  /* 600, not 400: at 400 the section headings read thin against the bold sans
+     body copy. 700 goes clunky at display sizes in a serif. */
+  font-weight: 600;
   /* Optical sizing on, so large headings get the display cut. */
   font-optical-sizing: auto;
   letter-spacing: -0.015em;

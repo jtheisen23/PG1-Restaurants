@@ -69,7 +69,7 @@ function Hero() {
         </div>
 
         <dl
-          className="grid grid-cols-2 gap-8 border-t py-10 sm:grid-cols-3 lg:py-12"
+          className="mx-auto grid max-w-3xl grid-cols-2 gap-8 border-t py-10 sm:grid-cols-3 lg:py-12"
           style={{ borderColor: "var(--line)" }}
         >
           {[
@@ -77,7 +77,7 @@ function Hero() {
             { k: company.founders, v: "Founders" },
             { k: company.operatingPartners, v: "Operating partners" },
           ].map((s) => (
-            <div key={s.v}>
+            <div key={s.v} className="text-center">
               <dt className="display text-4xl sm:text-5xl" style={{ color: "var(--accent)" }}>
                 {s.k}
               </dt>
