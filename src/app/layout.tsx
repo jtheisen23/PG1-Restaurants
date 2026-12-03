@@ -20,8 +20,23 @@ const displayFont = Source_Serif_4({
   variable: "--font-display-face",
 });
 
+/**
+ * Base for absolute metadata URLs — chiefly the link-preview image, which
+ * scrapers (iMessage, Slack, Facebook) fetch from this host. It has to be a
+ * host that actually serves this app: www.pg1restaurants.com is still the old
+ * Wix site, so pointing previews there 404s the image and the scraper falls
+ * back to the first logo on the page (Jersey Mike's).
+ *
+ * Vercel sets VERCEL_PROJECT_PRODUCTION_URL to the project's production domain
+ * (the .vercel.app one today, the custom domain once it's attached), so this
+ * follows the domain move without another edit.
+ */
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://www.pg1restaurants.com";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.pg1restaurants.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "PG1 Restaurants — Building brands by developing people",
     template: "%s | PG1 Restaurants",
