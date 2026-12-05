@@ -1,5 +1,5 @@
 import { Card } from "./ui";
-import type { Intranet } from "@/content/intranet";
+import type { ChainOfCommand } from "@/content/intranet";
 
 /**
  * Shared by the crew and management Who to Contact pages. The two areas sit
@@ -9,7 +9,7 @@ import type { Intranet } from "@/content/intranet";
 export function WhoToContactBody({
   chainOfCommand,
 }: {
-  chainOfCommand: Intranet["chainOfCommand"];
+  chainOfCommand: ChainOfCommand;
 }) {
   return (
     <>

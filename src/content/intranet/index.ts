@@ -1,11 +1,12 @@
 import { brandBySlug, brands, type Brand } from "@/content/site";
 import { intranetIdForBrand, intranetBrandSlugs, type IntranetId } from "@/intranet-access";
+import { dhc } from "./dhc";
 import { jm } from "./jm";
 import type { Intranet } from "./types";
 
 export type * from "./types";
 
-const intranets: Record<IntranetId, Intranet> = { jm };
+const intranets: Record<IntranetId, Intranet> = { jm, dhc };
 
 export type BrandIntranet = { brand: Brand; intranet: Intranet };
 
@@ -22,6 +23,11 @@ export const brandsWithIntranet = brands.filter((b) => intranetBrandSlugs.includ
 
 /** Brands still without one, so the pickers can say so plainly. */
 export const brandsWithoutIntranet = brands.filter((b) => !intranetBrandSlugs.includes(b.slug));
+
+/** Some brands have management pages only, so the crew area has its own list. */
+const hasCrew = (slug: string) => Boolean(intranetForBrand(slug)?.intranet.crew);
+export const brandsWithCrew = brands.filter((b) => hasCrew(b.slug));
+export const brandsWithoutCrew = brands.filter((b) => !hasCrew(b.slug));
 
 export const crewHref = (slug: string, path = "") => `/crew/${slug}${path}`;
 export const manageHref = (slug: string, path = "") => `/manage/${slug}${path}`;

@@ -79,12 +79,14 @@ export default async function UnlockPage({
           )}
         </Card>
 
-        <p className="mt-6 text-center text-sm muted">
-          Looking for the crew area?{" "}
-          <Link href={crewHref(slug)} className="font-semibold" style={{ color: "var(--accent)" }}>
-            Sign in with Google
-          </Link>
-        </p>
+        {found.intranet.crew ? (
+          <p className="mt-6 text-center text-sm muted">
+            Looking for the crew area?{" "}
+            <Link href={crewHref(slug)} className="font-semibold" style={{ color: "var(--accent)" }}>
+              Sign in with Google
+            </Link>
+          </p>
+        ) : null}
       </div>
     </Container>
   );

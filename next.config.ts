@@ -35,6 +35,23 @@ const intranetRedirects = [
   { source: "/faq", destination: `${JM_MANAGE}/faq` },
 ];
 
+/**
+ * The old Dave’s Hot Chicken site, inspiredhc.com. Only applies to requests for
+ * that host, so these paths are untouched on pg1restaurants.com — they matter
+ * if that domain is ever pointed at this site.
+ */
+const DHC = "/brands/daves-hot-chicken";
+const DHC_MANAGE = "/manage/daves-hot-chicken";
+const inspiredHost = [{ type: "host" as const, value: "(www\\.)?inspiredhc\\.com" }];
+
+const dhcRedirects = [
+  { source: "/", destination: DHC },
+  { source: "/management", destination: DHC_MANAGE },
+  { source: "/hr", destination: `${DHC_MANAGE}/hr` },
+  { source: "/requests", destination: `${DHC_MANAGE}/requests` },
+  { source: "/contact-9", destination: "/careers/apply" },
+].map((r) => ({ ...r, has: inspiredHost }));
+
 const nextConfig: NextConfig = {
   images: {
     /**
@@ -47,7 +64,7 @@ const nextConfig: NextConfig = {
 
   // Temporary (307), so they can change again as more brands move over.
   async redirects() {
-    return intranetRedirects.map((r) => ({ ...r, permanent: false }));
+    return [...intranetRedirects, ...dhcRedirects].map((r) => ({ ...r, permanent: false }));
   },
 };
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IntranetHeader, SmartLink } from "@/components/intranet";
 import { Section } from "@/components/ui";
 import { manageHref } from "@/content/intranet";
-import { loadManage } from "@/lib/intranet-page";
+import { loadManage, present } from "@/lib/intranet-page";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -15,6 +15,7 @@ export default async function FaqPage({
   params: Promise<{ brand: string }>;
 }) {
   const { brand, intranet, slug } = await loadManage(params, "/faq");
+  const faq = present(intranet.faq);
 
   return (
     <>
@@ -27,7 +28,7 @@ export default async function FaqPage({
 
       <Section>
         <div className="max-w-3xl space-y-14">
-          {intranet.faq.map((category) => (
+          {faq.map((category) => (
             <section key={category.title}>
               <h2 className="text-xs font-semibold tracking-[0.18em] uppercase muted">
                 {category.title}

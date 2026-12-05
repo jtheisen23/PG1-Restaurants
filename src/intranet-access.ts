@@ -7,15 +7,16 @@
  *
  * Several brands can share one intranet: MÓGŪ runs on exactly the same crew
  * and management pages, forms and password as Jersey Mike’s. Brands missing
- * from the map (Dave’s Hot Chicken and Dog Haus, for now) have no area at all,
- * and their /crew/<slug> and /manage/<slug> URLs 404.
+ * from the map (Dog Haus, for now) have no area at all, and their
+ * /crew/<slug> and /manage/<slug> URLs 404.
  */
 
-export type IntranetId = "jm";
+export type IntranetId = "jm" | "dhc";
 
 const BRAND_INTRANET = new Map<string, IntranetId>([
   ["jersey-mikes", "jm"],
   ["mogu", "jm"],
+  ["daves-hot-chicken", "dhc"],
 ]);
 
 export const intranetBrandSlugs = [...BRAND_INTRANET.keys()];
@@ -36,6 +37,8 @@ export function managePasswordFor(id: IntranetId): string | undefined {
   switch (id) {
     case "jm":
       return process.env.MANAGE_PASSWORD;
+    case "dhc":
+      return process.env.MANAGE_PASSWORD_DHC;
   }
 }
 

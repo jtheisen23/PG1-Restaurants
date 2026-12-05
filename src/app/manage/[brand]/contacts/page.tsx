@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IntranetHeader } from "@/components/intranet";
 import { Card, Section } from "@/components/ui";
 import { manageHref } from "@/content/intranet";
-import { loadManage } from "@/lib/intranet-page";
+import { loadManage, present } from "@/lib/intranet-page";
 import { StoreDirectory } from "./store-directory";
 
 export const metadata: Metadata = {
@@ -16,8 +16,9 @@ export default async function ContactsPage({
   params: Promise<{ brand: string }>;
 }) {
   const { brand, intranet, slug } = await loadManage(params, "/contacts");
-  const { stores, vendors } = intranet;
-  const { emailRouting } = intranet.managementContacts;
+  const stores = present(intranet.stores);
+  const vendors = intranet.vendors ?? [];
+  const emailRouting = intranet.managementContacts?.emailRouting ?? [];
 
   return (
     <>

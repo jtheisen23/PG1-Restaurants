@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { IntranetHeader, Tile, TileGrid } from "@/components/intranet";
 import { Section } from "@/components/ui";
 import { manageHref } from "@/content/intranet";
@@ -15,6 +16,10 @@ export default async function FilesPage({
   params: Promise<{ brand: string }>;
 }) {
   const { brand, intranet, slug } = await loadManage(params, "/files");
+  const miscFiles = intranet.miscFiles ?? [];
+  const driveResources = intranet.driveResources ?? [];
+  const systems = intranet.systems ?? [];
+  if (!miscFiles.length && !driveResources.length) notFound();
 
   return (
     <>
@@ -26,29 +31,41 @@ export default async function FilesPage({
       />
 
       <Section>
-        <TileGrid>
-          {intranet.miscFiles.map((f) => (
-            <Tile key={f.name} href={f.url} title={f.name} body={f.body ?? ""} external />
-          ))}
-        </TileGrid>
+        {miscFiles.length ? (
+          <div className="mb-14">
+            <TileGrid>
+              {miscFiles.map((f) => (
+                <Tile key={f.name} href={f.url} title={f.name} body={f.body ?? ""} external />
+              ))}
+            </TileGrid>
+          </div>
+        ) : null}
 
-        <h2 className="display mt-14 text-2xl">More from the shared Drive</h2>
-        <div className="mt-6">
-          <TileGrid>
-            {intranet.driveResources.map((r) => (
-              <Tile key={r.name} href={r.url} title={r.name} body="Google Drive" external />
-            ))}
-          </TileGrid>
-        </div>
+        {driveResources.length ? (
+          <div className="mb-14">
+            <h2 className="display text-2xl">More from the shared Drive</h2>
+            <div className="mt-6">
+              <TileGrid>
+                {driveResources.map((r) => (
+                  <Tile key={r.name} href={r.url} title={r.name} body="Google Drive" external />
+                ))}
+              </TileGrid>
+            </div>
+          </div>
+        ) : null}
 
-        <h2 className="display mt-14 text-2xl">Systems</h2>
-        <div className="mt-6">
-          <TileGrid>
-            {intranet.systems.map((s) => (
-              <Tile key={s.name} href={s.url} title={s.name} body={s.purpose} external />
-            ))}
-          </TileGrid>
-        </div>
+        {systems.length ? (
+          <>
+            <h2 className="display text-2xl">Systems</h2>
+            <div className="mt-6">
+              <TileGrid>
+                {systems.map((s) => (
+                  <Tile key={s.name} href={s.url} title={s.name} body={s.purpose} external />
+                ))}
+              </TileGrid>
+            </div>
+          </>
+        ) : null}
       </Section>
     </>
   );

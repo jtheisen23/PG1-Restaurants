@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IntranetHeader } from "@/components/intranet";
 import { Card, Section } from "@/components/ui";
-import { brandsWithIntranet, crewHref } from "@/content/intranet";
+import { brandsWithCrew, crewHref } from "@/content/intranet";
 import { loadCrew } from "@/lib/intranet-page";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export function generateStaticParams() {
-  return brandsWithIntranet.map((b) => ({ brand: b.slug }));
+  return brandsWithCrew.map((b) => ({ brand: b.slug }));
 }
 
 const linkStyle = { color: "var(--accent)" };
@@ -20,8 +20,8 @@ export default async function NewHirePage({
 }: {
   params: Promise<{ brand: string }>;
 }) {
-  const { brand, intranet, slug } = await loadCrew(params);
-  const { newHire } = intranet;
+  const { brand, crew, slug } = await loadCrew(params);
+  const { newHire } = crew;
 
   return (
     <>

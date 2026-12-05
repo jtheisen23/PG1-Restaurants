@@ -92,7 +92,7 @@ export function Tile({
  * Server component — reads the env var directly, never ships URLs to the client
  * for forms that aren't configured.
  */
-export function FormCard({ form }: { form: IntranetForm }) {
+export function FormCard({ form, hrEmail }: { form: IntranetForm; hrEmail: string }) {
   const url = process.env[form.env];
 
   return (
@@ -136,11 +136,11 @@ export function FormCard({ form }: { form: IntranetForm }) {
           <p className="text-sm leading-relaxed muted">
             Not set up yet. Contact{" "}
             <a
-              href="mailto:hr@pg1restaurants.com"
+              href={`mailto:${hrEmail}`}
               className="font-semibold"
               style={{ color: "var(--accent)" }}
             >
-              hr@pg1restaurants.com
+              {hrEmail}
             </a>{" "}
             and they&rsquo;ll handle it directly.
           </p>

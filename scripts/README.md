@@ -95,8 +95,39 @@ forms until you paste the new values; the other 12 forms show "not set up yet"
 plus the HR contact until theirs are set. After pasting all 25, archive the old
 *PG1 Intranet Forms* Drive folder so nobody keeps filling in the old ones.
 
-### Another brand
+## create-google-forms-dhc.gs
 
-When Dave's Hot Chicken or Dog Haus get their own forms, copy this script, give
-it that brand's questions, and prefix its variable names (for example
-`GOOGLE_FORM_DHC_W2`) so they never collide with these.
+The same thing for **Dave's Hot Chicken**: all 12 forms from the old
+inspiredhc.com Management pages, with the same questions, required flags and
+pull-down options. Run it exactly as above. Its variables all start
+`GOOGLE_FORM_DHC_`, so they never collide with the Jersey Mike's ones, and its
+forms go in a Drive folder called *PG1 Forms — Dave's Hot Chicken*.
+
+| Where it shows on the site | Forms |
+|---|---|
+| Management → HR Center | New Hire / Transfer, Raises & Promotions, Involuntary and Voluntary Termination, Leave of Absence, Background Check, Employee Personal Changes, Write-up, Incident Report |
+| Management → Requests | Store Needs, Culture/Hiring Needs, PTO Request |
+
+Maintenance has no form: the Requests page says to text Terry, as the old site
+did.
+
+**Differences from the old forms, on purpose**
+
+- **Store pull-downs** keep the old six stores in the old order, written the
+  same way as the Jersey Mike's ones (`1423 - Charlottesville, VA`).
+- **Write-up → Store number** was a typed-in answer. It is a pull-down here,
+  like every other form, so it can't be misspelt.
+- **Voluntary Termination → Part-time/Full-time** said "Part Time / Full Time";
+  it now matches the other forms' "Part-time / Full-time".
+
+**One upload to convert by hand:** Write-up → *Signed written warning (both
+sides)*, required on the old site.
+
+Verified before shipping: 12 forms, 25 pull-downs with their options, every env
+name matches `src/content/intranet/dhc.ts`.
+
+## Another brand
+
+When Dog Haus gets its forms, copy one of these scripts, give it that brand's
+questions, and prefix its variable names (for example `GOOGLE_FORM_DH_W2`) so
+they never collide.

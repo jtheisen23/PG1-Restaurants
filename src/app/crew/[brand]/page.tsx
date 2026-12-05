@@ -3,13 +3,13 @@ import { auth } from "@/auth";
 import { IntranetHeader, Tile, TileGrid } from "@/components/intranet";
 import { SignOutButton } from "@/components/sign-out-button";
 import { Section } from "@/components/ui";
-import { brandsWithIntranet, crewHref, intranetForBrand, manageHref } from "@/content/intranet";
+import { brandsWithCrew, crewHref, intranetForBrand, manageHref } from "@/content/intranet";
 import { loadCrew } from "@/lib/intranet-page";
 
 type Props = { params: Promise<{ brand: string }> };
 
 export function generateStaticParams() {
-  return brandsWithIntranet.map((b) => ({ brand: b.slug }));
+  return brandsWithCrew.map((b) => ({ brand: b.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -49,7 +49,7 @@ export default async function CrewPage({ params }: Props) {
             title="Forms"
             body="W2 requests, direct deposit changes and the resignation form."
           />
-          {intranet.systems.map((s) => (
+          {(intranet.systems ?? []).map((s) => (
             <Tile key={s.name} href={s.url} title={s.name} body={s.purpose} external />
           ))}
         </TileGrid>
@@ -60,7 +60,7 @@ export default async function CrewPage({ params }: Props) {
           <Tile
             href={manageHref(slug)}
             title="Management →"
-            body={`HR Center, requests, contacts, files and the glossary. Asks for the ${brand.displayName} management password.`}
+            body={`${intranet.home.summary} Asks for the ${brand.displayName} management password.`}
           />
         </div>
 

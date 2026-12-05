@@ -19,6 +19,7 @@ export default async function HrCenterPage({
 }) {
   const { brand, intranet, slug } = await loadManage(params, "/hr");
   const hrForms = intranet.forms.filter((f) => f.section === "hr");
+  const { hrNote } = intranet;
 
   return (
     <>
@@ -30,19 +31,21 @@ export default async function HrCenterPage({
       />
 
       <Section>
-        <p className="mb-8 text-sm leading-relaxed muted">
-          {intranet.hrNote.text}{" "}
-          <a
-            href={`mailto:${intranet.hrNote.email}`}
-            className="font-semibold"
-            style={{ color: "var(--accent)" }}
-          >
-            {intranet.hrNote.email}
-          </a>
-        </p>
+        {hrNote ? (
+          <p className="mb-8 text-sm leading-relaxed muted">
+            {hrNote.text}{" "}
+            <a
+              href={`mailto:${hrNote.email}`}
+              className="font-semibold"
+              style={{ color: "var(--accent)" }}
+            >
+              {hrNote.email}
+            </a>
+          </p>
+        ) : null}
         <div className="grid gap-6 lg:grid-cols-3">
           {hrForms.map((form) => (
-            <FormCard key={form.id} form={form} />
+            <FormCard key={form.id} form={form} hrEmail={intranet.hrEmail} />
           ))}
         </div>
       </Section>

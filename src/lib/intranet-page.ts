@@ -6,12 +6,25 @@ import { manageCookieName, manageTokenValid } from "@/manage-gate";
 
 type Params = Promise<{ brand: string }>;
 
-/** Crew pages: the brand and its content, or a 404. SSO is the middleware’s job. */
+/**
+ * Crew pages: the brand and its crew content, or a 404 for a brand without a
+ * crew area. SSO is the middleware’s job.
+ */
 export async function loadCrew(params: Params) {
   const { brand: slug } = await params;
   const found = intranetForBrand(slug);
-  if (!found) notFound();
-  return { ...found, slug };
+  const crew = found?.intranet.crew;
+  if (!found || !crew) notFound();
+  return { ...found, crew, slug };
+}
+
+/**
+ * A section some brands don’t have. Its page 404s rather than render empty,
+ * and its tile isn’t shown, so this only matters for a typed-in URL.
+ */
+export function present<T>(value: T | undefined): T {
+  if (value === undefined || (Array.isArray(value) && value.length === 0)) notFound();
+  return value;
 }
 
 /**

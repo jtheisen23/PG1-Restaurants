@@ -36,7 +36,7 @@ export default async function CrewFormsPage({
       <Section>
         <div className="grid gap-6 lg:grid-cols-3">
           {crewForms.map((form) => (
-            <FormCard key={form.id} form={form} />
+            <FormCard key={form.id} form={form} hrEmail={intranet.hrEmail} />
           ))}
         </div>
       </Section>

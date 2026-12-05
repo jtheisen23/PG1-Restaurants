@@ -90,124 +90,134 @@ const SYSTEM_URLS = {
 export const jm: Intranet = {
   id: "jm",
   servedBy: "Jersey Mike’s and MÓGŪ",
+  hrEmail: "hr@pg1restaurants.com",
 
-  chainOfCommand: {
-    intro:
-      "We are committed to maintaining a respectful, safe, and supportive workplace for all team members.",
-    escalation: [
-      { issue: "A crew member", who: "Speak with your Operator" },
-      { issue: "An Operator", who: "Speak with your Director of Operations" },
-      { issue: "A Director of Operations", who: "Speak with your VP and/or HR" },
-      { issue: "Anyone in the organization", who: "You may always contact HR directly" },
-    ],
-    routes: [
-      {
-        title: "Contact your Operator if you have",
-        items: [
-          "Questions about store policies or procedures",
-          "Concerns about a coworker or crew member",
-          "Scheduling issues",
-          "Questions about your job responsibilities",
-          "Concerns about your work environment",
-          "Requests for time off",
-          "General workplace concerns",
-        ],
-      },
-      {
-        title: "Contact your Director of Operations if",
-        items: [
-          "You have a concern involving your Operator",
-          "You feel a workplace issue has not been resolved at the store level",
-          "You need additional support regarding a store-related matter",
-        ],
-      },
-      {
-        title: "Contact HR at hr@pg1restaurants.com for",
-        items: [
-          "Payroll questions or concerns",
-          "Insurance and benefits questions",
-          "Employment verification requests",
-          "Leave of absence questions",
-          "Workplace concerns or complaints",
-          "Harassment, discrimination, or retaliation concerns",
-          "Any issue you are uncomfortable discussing with store leadership",
-        ],
-        note: "You may contact HR directly at any time, regardless of the issue.",
-      },
-      {
-        title: "Contact your area VP if",
-        items: [
-          "You have a concern involving a Director of Operations",
-          "You feel an issue has not been properly addressed through other channels",
-          "You need assistance with a serious workplace concern",
-        ],
-      },
-    ],
+  home: {
+    summary: "HR Center, requests, contacts, files, the glossary and FAQ.",
+    lede: "Priorities, the systems we run on, the HR Center, requests and shared files — everything a manager needs in one place.",
+    hr: "New hires, raises and promotions, terminations, leave, shared employees, background checks, retropay, incidents and write-ups.",
+    requests: "Store needs, credits, marketing, training, PTO, spirit nights and fundraisers, tax exempt forms and hiring needs.",
   },
 
-  newHire: {
-    uniform: {
-      provided: "A blue button down and a visor or hat.",
-      bringYourOwn:
-        "Blue pants, all black non-slip shoes, and a black belt. You can get these from your local Walmart for under $30, or order them online.",
-      buy: [
-        { label: "Blue pants (men’s)", href: "https://www.amazon.com/dp/B06XW42ZBG" },
-        { label: "Blue pants (women’s)", href: "https://www.amazon.com/dp/B0029O00JG" },
-        { label: "Non-slip shoes (men’s)", href: "https://www.amazon.com/dp/B07B4KD6RM" },
-        { label: "Non-slip shoes (women’s)", href: "https://www.amazon.com/dp/B07MFTSM64" },
-        { label: "Black belt", href: "https://www.amazon.com/dp/B09DYTG4TL" },
+  crew: {
+    chainOfCommand: {
+      intro:
+        "We are committed to maintaining a respectful, safe, and supportive workplace for all team members.",
+      escalation: [
+        { issue: "A crew member", who: "Speak with your Operator" },
+        { issue: "An Operator", who: "Speak with your Director of Operations" },
+        { issue: "A Director of Operations", who: "Speak with your VP and/or HR" },
+        { issue: "Anyone in the organization", who: "You may always contact HR directly" },
       ],
-      guideline: { label: "Corporate uniform guideline (PDF)", href: FILES.uniformGuideline },
-      rules: [
-        "No smoking in uniform, on the clock, or on the premises.",
-        "No dangling earrings that hook in the ear. Hoops (under dime size) and studs are allowed but need a backing. No facial piercings.",
-        "Clean shaven facial hair.",
-        "Our uniform must be worn 100% in line with our standards.",
-        "No false nails or nail polish is permitted.",
-        "White undershirts are required under all uniforms.",
+      routes: [
+        {
+          title: "Contact your Operator if you have",
+          items: [
+            "Questions about store policies or procedures",
+            "Concerns about a coworker or crew member",
+            "Scheduling issues",
+            "Questions about your job responsibilities",
+            "Concerns about your work environment",
+            "Requests for time off",
+            "General workplace concerns",
+          ],
+        },
+        {
+          title: "Contact your Director of Operations if",
+          items: [
+            "You have a concern involving your Operator",
+            "You feel a workplace issue has not been resolved at the store level",
+            "You need additional support regarding a store-related matter",
+          ],
+        },
+        {
+          title: "Contact HR at hr@pg1restaurants.com for",
+          items: [
+            "Payroll questions or concerns",
+            "Insurance and benefits questions",
+            "Employment verification requests",
+            "Leave of absence questions",
+            "Workplace concerns or complaints",
+            "Harassment, discrimination, or retaliation concerns",
+            "Any issue you are uncomfortable discussing with store leadership",
+          ],
+          note: "You may contact HR directly at any time, regardless of the issue.",
+        },
+        {
+          title: "Contact your area VP if",
+          items: [
+            "You have a concern involving a Director of Operations",
+            "You feel an issue has not been properly addressed through other channels",
+            "You need assistance with a serious workplace concern",
+          ],
+        },
       ],
-      note: "Prior to being hired you will receive a full policy guide to help you understand our standards in more detail.",
     },
-    payroll: {
-      provider: "Paychex Flex",
-      url: PAYCHEX,
-      body: "We run payroll through Paychex Flex. Once onboarded you can sign up to view paystubs or change your tax information.",
-    },
-    benefits: {
-      body: "Full-time employees: this PowerPoint highlights our benefits program.",
-      url: FILES.openEnrollment,
-    },
-    apps: [
-      { name: "TeamLive", purpose: "Scheduling and shift management", url: SYSTEM_URLS.teamLive },
-      { name: "MaintainX", purpose: "Maintenance requests", url: SYSTEM_URLS.maintainx },
-    ],
-    underage: [
-      {
-        state: "Virginia — under 16",
-        url: "https://selfserviceportal.doli.virginia.gov",
-        body: "Complete the employment certificate on the VA DOLI self-service portal. You will not be able to work until you do.",
+
+    newHire: {
+      uniform: {
+        provided: "A blue button down and a visor or hat.",
+        bringYourOwn:
+          "Blue pants, all black non-slip shoes, and a black belt. You can get these from your local Walmart for under $30, or order them online.",
+        buy: [
+          { label: "Blue pants (men’s)", href: "https://www.amazon.com/dp/B06XW42ZBG" },
+          { label: "Blue pants (women’s)", href: "https://www.amazon.com/dp/B0029O00JG" },
+          { label: "Non-slip shoes (men’s)", href: "https://www.amazon.com/dp/B07B4KD6RM" },
+          { label: "Non-slip shoes (women’s)", href: "https://www.amazon.com/dp/B07MFTSM64" },
+          { label: "Black belt", href: "https://www.amazon.com/dp/B09DYTG4TL" },
+        ],
+        guideline: { label: "Corporate uniform guideline (PDF)", href: FILES.uniformGuideline },
+        rules: [
+          "No smoking in uniform, on the clock, or on the premises.",
+          "No dangling earrings that hook in the ear. Hoops (under dime size) and studs are allowed but need a backing. No facial piercings.",
+          "Clean shaven facial hair.",
+          "Our uniform must be worn 100% in line with our standards.",
+          "No false nails or nail polish is permitted.",
+          "White undershirts are required under all uniforms.",
+        ],
+        note: "Prior to being hired you will receive a full policy guide to help you understand our standards in more detail.",
       },
-      {
-        state: "Alabama — under 18",
-        url: "https://adol.alabama.gov/wp-content/uploads/2023/11/Employee-Information-Form-2025.pdf",
-        body: "Fill out the Employee Information Form and hand it to your Store Manager. You will not be able to work until you do.",
+      payroll: {
+        provider: "Paychex Flex",
+        url: PAYCHEX,
+        body: "We run payroll through Paychex Flex. Once onboarded you can sign up to view paystubs or change your tax information.",
       },
-    ],
-    menuTest: QUIZLET,
-    expectations: [
-      "Have a positive attitude",
-      "Be friendly",
-      "Present ourselves with a sharp image",
-      "Pursue growth and learning",
-      "Be passionate and determined",
-      "Be truly excited about life",
-      "Have a genuine sense of care for others",
-      "Be a shark, make success come your way",
-      "Be an important part of PG1 Restaurants",
-      "When a problem comes your way, solve it with the best possible solution, and then move on",
-      "Look for ways to make things happen, never for the excuses why they can’t",
-      "Consistently strive to be the high point in each customer’s day",
-    ],
+      benefits: {
+        body: "Full-time employees: this PowerPoint highlights our benefits program.",
+        url: FILES.openEnrollment,
+      },
+      apps: [
+        { name: "TeamLive", purpose: "Scheduling and shift management", url: SYSTEM_URLS.teamLive },
+        { name: "MaintainX", purpose: "Maintenance requests", url: SYSTEM_URLS.maintainx },
+      ],
+      underage: [
+        {
+          state: "Virginia — under 16",
+          url: "https://selfserviceportal.doli.virginia.gov",
+          body: "Complete the employment certificate on the VA DOLI self-service portal. You will not be able to work until you do.",
+        },
+        {
+          state: "Alabama — under 18",
+          url: "https://adol.alabama.gov/wp-content/uploads/2023/11/Employee-Information-Form-2025.pdf",
+          body: "Fill out the Employee Information Form and hand it to your Store Manager. You will not be able to work until you do.",
+        },
+      ],
+      menuTest: QUIZLET,
+      expectations: [
+        "Have a positive attitude",
+        "Be friendly",
+        "Present ourselves with a sharp image",
+        "Pursue growth and learning",
+        "Be passionate and determined",
+        "Be truly excited about life",
+        "Have a genuine sense of care for others",
+        "Be a shark, make success come your way",
+        "Be an important part of PG1 Restaurants",
+        "When a problem comes your way, solve it with the best possible solution, and then move on",
+        "Look for ways to make things happen, never for the excuses why they can’t",
+        "Consistently strive to be the high point in each customer’s day",
+      ],
+    },
   },
 
   /**
@@ -434,7 +444,7 @@ export const jm: Intranet = {
   maintenance: {
     portal: MAINTAINX_PORTAL,
     note: "Use the store manager’s PG1 email when submitting. If you are an assistant, don’t use your own — list your DO if there is no store manager.",
-    urgent: { name: "Terry", phone: "(540) 836-6926" },
+    contact: { name: "Terry", phone: "(540) 836-6926" },
   },
 
   managementContacts: {

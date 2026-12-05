@@ -37,7 +37,7 @@ export default async function BrandPage({
   const { slug } = await params;
   const brand = brandBySlug(slug);
   if (!brand) notFound();
-  const hasIntranet = Boolean(intranetForBrand(slug));
+  const intranet = intranetForBrand(slug)?.intranet;
 
   return (
     <>
@@ -125,23 +125,29 @@ export default async function BrandPage({
 
       {/* The old brand pages carried Crew and Management menus. Each brand's
           area is its own, because their forms and processes differ. */}
-      {hasIntranet ? (
+      {intranet ? (
         <Section>
           <SectionHeading
             eyebrow="For our team"
-            title="Crew & management"
-            lede={`New hire info, forms and contacts for the ${brand.displayName} team.`}
+            title={intranet.crew ? "Crew & management" : "Management"}
+            lede={
+              intranet.crew
+                ? `New hire info, forms and contacts for the ${brand.displayName} team.`
+                : `The forms and requests for the ${brand.displayName} management team.`
+            }
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            <Tile
-              href={crewHref(brand.slug)}
-              title="Crew"
-              body="New hire info, who to contact, W2 requests, direct deposit changes and the resignation form. Sign in with your PG1 Google account."
-            />
+            {intranet.crew ? (
+              <Tile
+                href={crewHref(brand.slug)}
+                title="Crew"
+                body="New hire info, who to contact, W2 requests, direct deposit changes and the resignation form. Sign in with your PG1 Google account."
+              />
+            ) : null}
             <Tile
               href={manageHref(brand.slug)}
               title="Management"
-              body="HR Center, requests, contacts, files, the glossary and FAQ. Asks for the management password."
+              body={`${intranet.home.summary} Asks for the management password.`}
             />
           </div>
         </Section>

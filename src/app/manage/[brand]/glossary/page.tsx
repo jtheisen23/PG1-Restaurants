@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { IntranetHeader, SmartLink } from "@/components/intranet";
 import { Section } from "@/components/ui";
 import { manageHref, type GlossaryEntry } from "@/content/intranet";
-import { loadManage } from "@/lib/intranet-page";
+import { loadManage, present } from "@/lib/intranet-page";
 
 export const metadata: Metadata = {
   title: "Glossary",
@@ -33,7 +33,7 @@ export default async function GlossaryPage({
   params: Promise<{ brand: string }>;
 }) {
   const { brand, intranet, slug } = await loadManage(params, "/glossary");
-  const groups = group(intranet.glossary);
+  const groups = group(present(intranet.glossary));
 
   return (
     <>

@@ -46,7 +46,7 @@ Two areas per brand, two different doors:
 
 **Each brand's management area has its own password**, because each brand's old
 site did. Jersey Mike's and MÓGŪ share one intranet and so one password,
-`MANAGE_PASSWORD`. Unlocking one brand's area never unlocks another's: the
+`MANAGE_PASSWORD`; Dave's Hot Chicken uses `MANAGE_PASSWORD_DHC`. Unlocking one brand's area never unlocks another's: the
 cookie (`pg1_manage_<intranet>`) and the signed token inside it are both bound
 to that intranet. The management pages also re-check the cookie themselves, so
 an oddly-encoded URL (`/manage/jersey%2Dmikes`) can't slip past the middleware.
@@ -78,7 +78,7 @@ Google SSO is live on `pg1-restaurants.vercel.app`. `AUTH_GOOGLE_ID`,
 `AUTH_GOOGLE_SECRET` and `AUTH_SECRET` are set for production, preview and
 development. `ALLOWED_EMAIL_DOMAINS` is `pg1restaurants.com`, so any signed-in staff member
 reaches the crew pages. Management is separate: Jersey Mike's and MÓGŪ need
-`MANAGE_PASSWORD`.
+`MANAGE_PASSWORD`, Dave's Hot Chicken needs `MANAGE_PASSWORD_DHC`.
 
 **Google matches redirect URIs exactly**, so a hostname only works once its
 callback is registered on the OAuth client. Production is registered. To sign
@@ -131,15 +131,15 @@ anyone's inbox.
 Each brand runs its stores a little differently — different forms, contacts
 and processes — so every brand gets its own crew and management area.
 
-| Brand | Crew | Management |
-|---|---|---|
-| Jersey Mike's | `/crew/jersey-mikes` | `/manage/jersey-mikes` |
-| MÓGŪ | `/crew/mogu` | `/manage/mogu` |
-| Dave's Hot Chicken | not yet | not yet |
-| Dog Haus | not yet | not yet |
+| Brand | Crew | Management | Password |
+|---|---|---|---|
+| Jersey Mike's | `/crew/jersey-mikes` | `/manage/jersey-mikes` | `MANAGE_PASSWORD` |
+| MÓGŪ | `/crew/mogu` | `/manage/mogu` | `MANAGE_PASSWORD` |
+| Dave's Hot Chicken | none — the old site had no crew area | `/manage/daves-hot-chicken` | `MANAGE_PASSWORD_DHC` |
+| Dog Haus | not yet | not yet | — |
 
 `/crew` and `/manage` show a brand picker, and each brand's public page links to
-its two areas.
+its areas.
 
 **Jersey Mike's** mirrors the Crew and Management menus on
 [pg1restaurants.com/jm](https://www.pg1restaurants.com/jm):
@@ -155,31 +155,45 @@ its two areas.
 **MÓGŪ** shows exactly the Jersey Mike's content under its own name and logo —
 it is the same intranet (`jm`) mapped to two brands, so it can't drift.
 
-The content lives in `src/content/intranet/jm.ts` (types in `types.ts`). Links
+**Dave's Hot Chicken** mirrors the Management area of
+[inspiredhc.com](https://www.inspiredhc.com/), which is all that site had: the
+**HR Center** (9 forms) and **Requests** (3 forms, plus texting Terry for
+maintenance). Its Management page also showed *Training* and *Drive* headings
+that didn't link anywhere, so they aren't carried over.
+
+Only the forms, maintenance and an HR contact are required of a brand. Every
+other section (crew area, contacts, files, glossary, FAQ, priorities…) is
+optional: a brand without it simply has no tile for it, and the URL 404s.
+
+The content lives in `src/content/intranet/jm.ts` and `dhc.ts` (types in
+`types.ts`). Links
 inside it are written as `@crew/forms` or `@manage/hr#promotion` and resolve to
 whichever brand is being viewed.
 
-### Adding a brand (Dave's next)
+### Adding a brand (Dog Haus next)
 
 1. Write `src/content/intranet/<id>.ts` exporting an `Intranet`, following
    `jm.ts`.
 2. In `src/intranet-access.ts`, add the id to `IntranetId`, map the brand's slug
    to it, and add a case to `managePasswordFor` that reads a new variable such
-   as `MANAGE_PASSWORD_DHC`. Write it out as `process.env.MANAGE_PASSWORD_DHC`:
+   as `MANAGE_PASSWORD_DH`. Write it out as `process.env.MANAGE_PASSWORD_DH`:
    the middleware can't reliably read a variable whose name is computed.
 3. Register it in `intranets` in `src/content/intranet/index.ts` — TypeScript
    refuses to build until you do.
 4. Set the password variable in Vercel. Until it is set, that brand's
    management pages show the locked page.
 5. Its forms: a copy of `scripts/create-google-forms.gs` with that brand's
-   questions and prefixed variable names (`GOOGLE_FORM_DHC_W2`).
+   questions and prefixed variable names (`GOOGLE_FORM_DH_W2`).
 
 ### Old links
 
 `next.config.ts` redirects the old Wix paths (`/jm`, `/about-4`, `/about-5`,
 `/glossary`, `/faq`…) and this rebuild's first intranet URLs (`/crew/forms`,
 `/manage/requests`…) to the Jersey Mike's pages, so bookmarks keep working when
-the domain moves here. They are temporary (307) while more brands move over.
+the domain moves here. The old inspiredhc.com paths (`/management`, `/hr`, `/requests`) redirect to
+the Dave's pages too, but only for requests to that host — they apply if that
+domain is ever pointed here. All are temporary (307) while more brands move
+over.
 
 ### Files still hosted by Wix
 
@@ -302,6 +316,7 @@ the ATS's own embed rather than maintaining two intake paths.
    creating by running `scripts/create-google-forms.gs` and pasting its output
    into Vercel, then converting seven upload questions by hand — see
    `scripts/README.md`. Until then the 12 new forms show the HR fallback.
+   Dave's 12 forms need the same, from `scripts/create-google-forms-dhc.gs`.
 4. **Public store locations.** The intranet has all 51 store phone numbers, but
    no street addresses — the public site still links out to each brand's
    corporate locator. A proper locations page needs the addresses.
@@ -314,5 +329,7 @@ the ATS's own embed rather than maintaining two intake paths.
    have rules about franchisee sites using their marks. Worth clearing before
    launch.
 8. **Analytics and a CMS**, if PG1 wants to edit content without a developer.
-9. **Dave's Hot Chicken and Dog Haus** crew and management areas.
+9. **Dog Haus**'s crew and management areas, and a crew area for Dave's Hot
+   Chicken if it wants one. `MANAGE_PASSWORD_DHC` also needs setting in Vercel
+   before Dave's management area opens.
 10. **Wix-hosted files** need moving before the domain leaves Wix (see above).

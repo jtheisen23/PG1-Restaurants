@@ -3,7 +3,7 @@ import { auth } from "@/auth";
 import { BrandPicker, IntranetHeader } from "@/components/intranet";
 import { SignOutButton } from "@/components/sign-out-button";
 import { Section } from "@/components/ui";
-import { brandsWithIntranet, brandsWithoutIntranet, crewHref } from "@/content/intranet";
+import { brandsWithCrew, brandsWithoutCrew, crewHref } from "@/content/intranet";
 
 export const metadata: Metadata = {
   title: "Crew",
@@ -25,10 +25,10 @@ export default async function CrewPickerPage() {
 
       <Section>
         <BrandPicker
-          brands={brandsWithIntranet}
+          brands={brandsWithCrew}
           hrefFor={(slug) => crewHref(slug)}
           action="Crew area"
-          missing={brandsWithoutIntranet}
+          missing={brandsWithoutCrew}
         />
 
         <div

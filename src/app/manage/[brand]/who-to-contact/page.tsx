@@ -3,7 +3,7 @@ import { IntranetHeader, SmartLink } from "@/components/intranet";
 import { WhoToContactBody } from "@/components/who-to-contact";
 import { Card, Section } from "@/components/ui";
 import { manageHref } from "@/content/intranet";
-import { loadManage } from "@/lib/intranet-page";
+import { loadManage, present } from "@/lib/intranet-page";
 
 export const metadata: Metadata = {
   title: "Who to contact",
@@ -21,7 +21,7 @@ export default async function ManageWhoToContactPage({
   params: Promise<{ brand: string }>;
 }) {
   const { brand, intranet, slug } = await loadManage(params, "/who-to-contact");
-  const { formTopics, emailRouting, emergency } = intranet.managementContacts;
+  const { formTopics, emailRouting, emergency } = present(intranet.managementContacts);
   const accent = { color: "var(--accent)" };
 
   return (
@@ -85,8 +85,12 @@ export default async function ManageWhoToContactPage({
           </Card>
         </div>
 
-        <h2 className="display mt-16 mb-6 text-2xl">Chain of command</h2>
-        <WhoToContactBody chainOfCommand={intranet.chainOfCommand} />
+        {intranet.crew ? (
+          <>
+            <h2 className="display mt-16 mb-6 text-2xl">Chain of command</h2>
+            <WhoToContactBody chainOfCommand={intranet.crew.chainOfCommand} />
+          </>
+        ) : null}
       </Section>
     </>
   );

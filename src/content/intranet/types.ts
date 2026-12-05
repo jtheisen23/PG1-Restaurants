@@ -43,64 +43,95 @@ export type FaqCategory = {
   items: { q: string; a: string; links?: Link[] }[];
 };
 
+export type ChainOfCommand = {
+  intro: string;
+  escalation: { issue: string; who: string }[];
+  routes: { title: string; items: string[]; note?: string }[];
+};
+
+export type NewHire = {
+  uniform: {
+    provided: string;
+    bringYourOwn: string;
+    buy: Link[];
+    guideline: Link;
+    rules: string[];
+    note: string;
+  };
+  payroll: { provider: string; url: string; body: string };
+  benefits: { body: string; url: string };
+  apps: { name: string; purpose: string; url: string }[];
+  underage: { state: string; url: string; body: string }[];
+  menuTest: string;
+  expectations: string[];
+};
+
+export type System = { name: string; purpose: string; url: string };
+
+/**
+ * Only the forms, maintenance and an HR contact are required: brands differ in
+ * how much they have, and each optional section is a page or a block that
+ * simply isn't shown when it's missing (its URL returns 404).
+ */
 export type Intranet = {
   id: string;
   /** Which brands' teams this serves, for headings. */
   servedBy: string;
 
-  chainOfCommand: {
-    intro: string;
-    escalation: { issue: string; who: string }[];
-    routes: { title: string; items: string[]; note?: string }[];
-  };
+  /** Where a form card sends people while its Google Form isn't set up. */
+  hrEmail: string;
 
-  newHire: {
-    uniform: {
-      provided: string;
-      bringYourOwn: string;
-      buy: Link[];
-      guideline: Link;
-      rules: string[];
-      note: string;
-    };
-    payroll: { provider: string; url: string; body: string };
-    benefits: { body: string; url: string };
-    apps: { name: string; purpose: string; url: string }[];
-    underage: { state: string; url: string; body: string }[];
-    menuTest: string;
-    expectations: string[];
+  /** Wording for the management home page. */
+  home: {
+    /** What the management area holds, in a phrase, for links to it. */
+    summary: string;
+    lede: string;
+    /** One line under the HR Center tile. */
+    hr: string;
+    /** One line under the Requests tile. */
+    requests: string;
   };
 
   forms: IntranetForm[];
 
   /** One line shown above the HR Center forms. */
-  hrNote: { text: string; email: string };
+  hrNote?: { text: string; email: string };
 
   maintenance: {
-    portal: string;
     note: string;
-    urgent: { name: string; phone: string };
+    /** A request portal, if the brand uses one; without one, maintenance goes straight to `contact`. */
+    portal?: string;
+    contact: { name: string; phone: string };
+  };
+
+  /**
+   * The crew area. A brand without one has management pages only, and the
+   * crew picker says so.
+   */
+  crew?: {
+    chainOfCommand: ChainOfCommand;
+    newHire: NewHire;
   };
 
   /** The Management "Who to Contact" page. */
-  managementContacts: {
+  managementContacts?: {
     formTopics: ListItem[];
     emailRouting: { to: string; items: string[] }[];
     emergency: string;
   };
 
-  stores: Store[];
-  vendors: Vendor[];
+  stores?: Store[];
+  vendors?: Vendor[];
 
-  priorities: { title: string; body: string }[];
-  quickLinks: { name: string; purpose: string; url: string }[];
-  managementFolders: Resource[];
-  bookRecs: { title: string; subtitle: string; author: string; url: string }[];
+  priorities?: { title: string; body: string }[];
+  quickLinks?: System[];
+  managementFolders?: Resource[];
+  bookRecs?: { title: string; subtitle: string; author: string; url: string }[];
 
-  miscFiles: Resource[];
-  driveResources: Resource[];
-  systems: { name: string; purpose: string; url: string }[];
+  miscFiles?: Resource[];
+  driveResources?: Resource[];
+  systems?: System[];
 
-  glossary: GlossaryEntry[];
-  faq: FaqCategory[];
+  glossary?: GlossaryEntry[];
+  faq?: FaqCategory[];
 };
