@@ -4,6 +4,8 @@ import { brandBySlug, brands } from "@/content/site";
 import { Button, Container, Eyebrow, Section, SectionHeading } from "@/components/ui";
 import { Logo } from "@/components/logo";
 import { Avatar } from "@/components/avatar";
+import { Tile } from "@/components/intranet";
+import { crewHref, intranetForBrand, manageHref } from "@/content/intranet";
 
 export function generateStaticParams() {
   return brands.map((b) => ({ slug: b.slug }));
@@ -35,6 +37,7 @@ export default async function BrandPage({
   const { slug } = await params;
   const brand = brandBySlug(slug);
   if (!brand) notFound();
+  const hasIntranet = Boolean(intranetForBrand(slug));
 
   return (
     <>
@@ -120,6 +123,29 @@ export default async function BrandPage({
         </Section>
       ) : null}
 
+      {/* The old brand pages carried Crew and Management menus. Each brand's
+          area is its own, because their forms and processes differ. */}
+      {hasIntranet ? (
+        <Section>
+          <SectionHeading
+            eyebrow="For our team"
+            title="Crew & management"
+            lede={`New hire info, forms and contacts for the ${brand.displayName} team.`}
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            <Tile
+              href={crewHref(brand.slug)}
+              title="Crew"
+              body="New hire info, who to contact, W2 requests, direct deposit changes and the resignation form. Sign in with your PG1 Google account."
+            />
+            <Tile
+              href={manageHref(brand.slug)}
+              title="Management"
+              body="HR Center, requests, contacts, files, the glossary and FAQ. Asks for the management password."
+            />
+          </div>
+        </Section>
+      ) : null}
     </>
   );
 }

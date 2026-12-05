@@ -1,6 +1,8 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import type { IntranetForm } from "@/content/intranet";
+import type { CSSProperties, ReactNode } from "react";
+import type { Brand } from "@/content/site";
+import { isExternal, resolveHref, type IntranetForm } from "@/content/intranet";
+import { Logo } from "./logo";
 import { Card, Container } from "./ui";
 
 export function IntranetHeader({
@@ -94,9 +96,24 @@ export function FormCard({ form }: { form: IntranetForm }) {
   const url = process.env[form.env];
 
   return (
-    <Card className="flex flex-col">
+    // The id is a link target: the glossary, FAQ and Who to Contact page all
+    // point at individual forms.
+    <div id={form.id} className="flex scroll-mt-24">
+    <Card className="flex w-full flex-col">
       <h3 className="text-lg font-semibold">{form.title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed muted">{form.description}</p>
+
+      {form.link ? (
+        <a
+          href={form.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 text-sm font-semibold"
+          style={{ color: "var(--accent)" }}
+        >
+          {form.link.label} ↗
+        </a>
+      ) : null}
 
       {form.sensitive ? (
         <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--accent)" }}>
@@ -142,5 +159,102 @@ export function FormCard({ form }: { form: IntranetForm }) {
         ) : null}
       </div>
     </Card>
+    </div>
   );
+}
+
+/**
+ * One link for every kind of destination intranet content uses: another
+ * intranet page (`@manage/hr#new-hire`), a site page, an external site (new
+ * tab), or a tel:/mailto: link.
+ */
+export function SmartLink({
+  href,
+  slug,
+  children,
+  className,
+  style,
+}: {
+  href: string;
+  slug: string;
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const resolved = resolveHref(href, slug);
+  if (resolved.startsWith("/")) {
+    return (
+      <Link href={resolved} className={className} style={style}>
+        {children}
+      </Link>
+    );
+  }
+  const external = isExternal(resolved);
+  return (
+    <a
+      href={resolved}
+      className={className}
+      style={style}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {children}
+      {external ? (
+        <span aria-hidden="true" className="ml-1 text-xs">
+          ↗
+        </span>
+      ) : null}
+    </a>
+  );
+}
+
+/** The /crew and /manage landing pages: one card per brand with an area. */
+export function BrandPicker({
+  brands,
+  hrefFor,
+  action,
+  missing,
+}: {
+  brands: Brand[];
+  hrefFor: (slug: string) => string;
+  action: string;
+  missing: Brand[];
+}) {
+  return (
+    <>
+      <ul className="grid gap-5 sm:grid-cols-2">
+        {brands.map((brand) => (
+          <li key={brand.slug}>
+            <Link
+              href={hrefFor(brand.slug)}
+              className="flex h-full flex-col rounded-2xl border p-6 transition-opacity hover:opacity-80 sm:p-8"
+              style={{ backgroundColor: "var(--bg-elev)", borderColor: "var(--line)" }}
+            >
+              <div className="flex h-16 items-center">
+                <Logo
+                  asset={brand.logo}
+                  alt=""
+                  className="max-h-16 w-auto max-w-[200px] object-contain"
+                />
+              </div>
+              <p className="mt-6 text-xl font-semibold">{brand.displayName}</p>
+              <p className="mt-1 text-sm font-semibold" style={{ color: "var(--accent)" }}>
+                {action} →
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {missing.length ? (
+        <p className="mt-8 text-sm leading-relaxed muted">
+          {listFormat(missing.map((b) => b.displayName))}{" "}
+          {missing.length === 1 ? "doesn’t" : "don’t"} have an area here yet.
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+function listFormat(items: string[]): string {
+  if (items.length < 2) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }

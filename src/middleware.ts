@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { auth, authConfigured } from "@/auth";
-import { MANAGE_COOKIE, manageGateConfigured, manageTokenValid } from "@/manage-gate";
+import { brandSlugFromManagePath, intranetIdForBrand } from "@/intranet-access";
+import { manageCookieName, manageGateConfigured, manageTokenValid } from "@/manage-gate";
 
 const CREW_PREFIX = "/crew";
 const MANAGE_PREFIX = "/manage";
@@ -9,11 +10,13 @@ const UNLOCK_PATH = "/manage/unlock";
 /**
  * Gates the intranet, with two different doors:
  *
- *   /crew   — Google Workspace SSO (@pg1restaurants.com).
- *   /manage — a single shared password, as the old Wix site had it.
+ *   /crew/*          — Google Workspace SSO (@pg1restaurants.com).
+ *   /manage/<brand>  — that brand's shared password, as the old sites had it.
  *
  * Both fail closed: if the relevant secrets are missing, the route shows the
- * locked page rather than its contents.
+ * locked page rather than its contents. The management pages also re-check
+ * their cookie themselves (see src/lib/intranet-page.ts), so a path this
+ * function reads differently from the router still can't render unguarded.
  */
 export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -22,15 +25,23 @@ export default async function middleware(request: NextRequest) {
     pathname === MANAGE_PREFIX || pathname.startsWith(`${MANAGE_PREFIX}/`);
 
   if (wantsManage) {
-    // The unlock form itself has to stay reachable, or there's no way in.
-    if (pathname === UNLOCK_PATH) return NextResponse.next();
+    // The brand picker and the unlock form hold nothing protected, and the
+    // unlock form has to stay reachable or there's no way in.
+    if (pathname === MANAGE_PREFIX || pathname === UNLOCK_PATH) {
+      return NextResponse.next();
+    }
 
-    if (!manageGateConfigured) {
+    // Not a brand with a management area: nothing to protect, the page 404s.
+    const slug = brandSlugFromManagePath(pathname);
+    const scope = slug ? intranetIdForBrand(slug) : undefined;
+    if (!scope) return NextResponse.next();
+
+    if (!manageGateConfigured(scope)) {
       return NextResponse.rewrite(new URL("/locked", request.url));
     }
 
-    const token = request.cookies.get(MANAGE_COOKIE)?.value;
-    if (await manageTokenValid(token)) return NextResponse.next();
+    const token = request.cookies.get(manageCookieName(scope))?.value;
+    if (await manageTokenValid(scope, token)) return NextResponse.next();
 
     const unlockUrl = new URL(UNLOCK_PATH, request.url);
     unlockUrl.searchParams.set("callbackUrl", pathname);

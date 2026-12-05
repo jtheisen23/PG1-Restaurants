@@ -102,12 +102,15 @@ export function Button({
 export function Card({
   children,
   className = "",
+  id,
 }: {
   children: ReactNode;
   className?: string;
+  id?: string;
 }) {
   return (
     <div
+      id={id}
       className={`rounded-2xl border p-6 sm:p-8 ${className}`}
       style={{ backgroundColor: "var(--bg-elev)", borderColor: "var(--line)" }}
     >

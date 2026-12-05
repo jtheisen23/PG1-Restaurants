@@ -1,12 +1,16 @@
 import { Card } from "./ui";
-import { chainOfCommand } from "@/content/intranet";
+import type { Intranet } from "@/content/intranet";
 
 /**
- * Shared by /crew/who-to-contact and /manage/who-to-contact. The two areas sit
+ * Shared by the crew and management Who to Contact pages. The two areas sit
  * behind different doors (Google SSO vs the management password), so the page
- * exists twice; the content below is the single copy.
+ * exists twice; the content is the brand's single copy.
  */
-export function WhoToContactBody() {
+export function WhoToContactBody({
+  chainOfCommand,
+}: {
+  chainOfCommand: Intranet["chainOfCommand"];
+}) {
   return (
     <>
       <Card>
@@ -39,7 +43,7 @@ export function WhoToContactBody() {
                 </li>
               ))}
             </ul>
-            {"note" in route && route.note ? (
+            {route.note ? (
               <p
                 className="mt-5 text-sm leading-relaxed font-semibold"
                 style={{ color: "var(--accent)" }}

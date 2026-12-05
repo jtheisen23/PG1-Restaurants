@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { IntranetHeader } from "@/components/intranet";
 import { Card, Section } from "@/components/ui";
-import { emailRouting, stores, vendors } from "@/content/intranet";
+import { manageHref } from "@/content/intranet";
+import { loadManage } from "@/lib/intranet-page";
 import { StoreDirectory } from "./store-directory";
 
 export const metadata: Metadata = {
@@ -9,21 +10,29 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function ContactsPage() {
+export default async function ContactsPage({
+  params,
+}: {
+  params: Promise<{ brand: string }>;
+}) {
+  const { brand, intranet, slug } = await loadManage(params, "/contacts");
+  const { stores, vendors } = intranet;
+  const { emailRouting } = intranet.managementContacts;
+
   return (
     <>
       <IntranetHeader
-        eyebrow="Management"
+        eyebrow={`${brand.displayName} · Management`}
         title="Contacts"
         lede={`${stores.length} stores, plus third-party and vendor support.`}
-        back={{ href: "/manage", label: "Management" }}
+        back={{ href: manageHref(slug), label: "Management" }}
       />
 
       <Section>
         <StoreDirectory stores={stores} />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <Card>
+          <Card className="scroll-mt-24" id="vendors">
             <h2 className="display text-2xl">Third party & vendors</h2>
             <ul className="mt-6 space-y-4">
               {vendors.map((v) => (

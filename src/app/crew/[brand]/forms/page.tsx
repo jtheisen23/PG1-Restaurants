@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { FormCard, IntranetHeader } from "@/components/intranet";
 import { Section } from "@/components/ui";
-import { forms } from "@/content/intranet";
+import { crewHref } from "@/content/intranet";
+import { loadCrew } from "@/lib/intranet-page";
 
 /**
  * Read the Google Form URLs per request rather than baking them in at build
@@ -15,16 +16,21 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function CrewFormsPage() {
-  const crewForms = forms.filter((f) => f.audience === "crew");
+export default async function CrewFormsPage({
+  params,
+}: {
+  params: Promise<{ brand: string }>;
+}) {
+  const { brand, intranet, slug } = await loadCrew(params);
+  const crewForms = intranet.forms.filter((f) => f.section === "crew");
 
   return (
     <>
       <IntranetHeader
-        eyebrow="Crew"
+        eyebrow={`${brand.displayName} · Crew`}
         title="Forms"
         lede="These run on Google Forms, so your submission stays inside PG1's Google Workspace."
-        back={{ href: "/crew", label: "Crew" }}
+        back={{ href: crewHref(slug), label: "Crew" }}
       />
 
       <Section>

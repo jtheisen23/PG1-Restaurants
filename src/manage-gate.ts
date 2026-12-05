@@ -1,8 +1,10 @@
 /**
- * Shared-password gate for the Management area.
+ * Shared-password gate for each brand's Management area.
  *
- * /crew stays on Google Workspace SSO. /manage is opened with a single shared
- * password instead, matching how the old Wix site gated it.
+ * /crew stays on Google Workspace SSO. /manage/<brand> is opened with a shared
+ * password instead, matching how the old sites gated it. Each intranet has its
+ * own password and its own cookie, and every token is bound to the intranet it
+ * was issued for, so unlocking Jersey Mike's never opens another brand.
  *
  * The cookie is a signed, expiring token rather than the password itself, so a
  * stolen cookie can't be turned back into the password and every token dies on
@@ -10,23 +12,26 @@
  * it uses Web Crypto rather than node:crypto.
  *
  * Caveats worth knowing, since a shared password is weaker than SSO:
- *  - Everyone uses the same secret, so there is no record of who came in and
- *    no way to revoke one person. Rotating MANAGE_PASSWORD locks out everyone.
+ *  - Everyone on a brand uses the same secret, so there is no record of who
+ *    came in and no way to revoke one person. Rotating a brand's password
+ *    locks out everyone on that brand.
  *  - Changing AUTH_SECRET invalidates every outstanding token immediately,
  *    which is the fast way to kick everybody out.
  */
 
+import { managePasswordFor, type IntranetId } from "./intranet-access";
+
 const encoder = new TextEncoder();
 
-export const MANAGE_COOKIE = "pg1_manage";
+export const manageCookieName = (scope: IntranetId) => `pg1_manage_${scope}`;
 
 /** 30 days. Long enough that managers aren't retyping it every shift. */
 export const MANAGE_MAX_AGE = 60 * 60 * 24 * 30;
 
-/** Both must be set, or the Management area stays closed. */
-export const manageGateConfigured = Boolean(
-  process.env.MANAGE_PASSWORD && process.env.AUTH_SECRET,
-);
+/** Both must be set, or that Management area stays closed. */
+export function manageGateConfigured(scope: IntranetId): boolean {
+  return Boolean(managePasswordFor(scope) && process.env.AUTH_SECRET);
+}
 
 function base64url(bytes: Uint8Array): string {
   let binary = "";
@@ -60,8 +65,11 @@ function timingSafeEqual(a: string, b: string): boolean {
  * Both sides are hashed first, so the comparison is over two fixed-length
  * digests and reveals nothing about the real password's length.
  */
-export async function passwordMatches(input: string): Promise<boolean> {
-  const expected = process.env.MANAGE_PASSWORD;
+export async function passwordMatches(
+  scope: IntranetId,
+  input: string,
+): Promise<boolean> {
+  const expected = managePasswordFor(scope);
   if (!expected || !process.env.AUTH_SECRET) return false;
   const [given, want] = await Promise.all([
     hmac(`pw:${input}`),
@@ -70,12 +78,16 @@ export async function passwordMatches(input: string): Promise<boolean> {
   return timingSafeEqual(given, want);
 }
 
-export async function createManageToken(now = Date.now()): Promise<string> {
+export async function createManageToken(
+  scope: IntranetId,
+  now = Date.now(),
+): Promise<string> {
   const expiresAt = now + MANAGE_MAX_AGE * 1000;
-  return `${expiresAt}.${await hmac(`manage:${expiresAt}`)}`;
+  return `${expiresAt}.${await hmac(`manage:${scope}:${expiresAt}`)}`;
 }
 
 export async function manageTokenValid(
+  scope: IntranetId,
   token: string | undefined,
   now = Date.now(),
 ): Promise<boolean> {
@@ -91,5 +103,5 @@ export async function manageTokenValid(
   if (!/^\d{1,15}$/.test(expiresAt)) return false;
   if (Number(expiresAt) <= now) return false;
 
-  return timingSafeEqual(signature, await hmac(`manage:${expiresAt}`));
+  return timingSafeEqual(signature, await hmac(`manage:${scope}:${expiresAt}`));
 }

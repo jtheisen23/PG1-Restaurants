@@ -5,7 +5,7 @@ fast, accessible marketing site.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4
 **Auth:** Auth.js v5 + Google Workspace SSO for the staff intranet.
-**Output:** 25 routes — public marketing pages plus a gated intranet.
+**Output:** public marketing pages plus a gated, per-brand staff intranet.
 
 ```bash
 npm install
@@ -31,19 +31,27 @@ Workspace domains.
 ### How the gate works
 
 `src/middleware.ts` protects `/crew/*` and `/manage/*`. It **fails closed**: if
-`AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` or `AUTH_SECRET` is missing, every
-protected route rewrites to `/locked` and renders nothing of the intranet.
-Verified — with no auth configured, all eight intranet routes return the locked
-page with zero content leakage.
+`AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` or `AUTH_SECRET` is missing, every crew
+page rewrites to `/locked`; if a brand's management password (or `AUTH_SECRET`,
+which signs the unlock cookie) is missing, that brand's management pages do
+too. Verified — with nothing configured, every crew and management page returns
+the locked page with zero content leakage.
 
-Two areas, two different doors:
+Two areas per brand, two different doors:
 
 | Area | Who gets in | How |
 |---|---|---|
-| `/crew` | Anyone with a Google account on a domain in `ALLOWED_EMAIL_DOMAINS` | Google Workspace SSO |
-| `/manage` | Anyone who knows `MANAGE_PASSWORD` | Shared password, as on the old Wix site |
+| `/crew/<brand>` | Anyone with a Google account on a domain in `ALLOWED_EMAIL_DOMAINS` | Google Workspace SSO |
+| `/manage/<brand>` | Anyone who knows that brand's management password | Shared password, as on the old Wix sites |
 
-`/manage` deliberately does **not** use SSO. That was the owner's call, and it
+**Each brand's management area has its own password**, because each brand's old
+site did. Jersey Mike's and MÓGŪ share one intranet and so one password,
+`MANAGE_PASSWORD`. Unlocking one brand's area never unlocks another's: the
+cookie (`pg1_manage_<intranet>`) and the signed token inside it are both bound
+to that intranet. The management pages also re-check the cookie themselves, so
+an oddly-encoded URL (`/manage/jersey%2Dmikes`) can't slip past the middleware.
+
+Management deliberately does **not** use SSO. That was the owner's call, and it
 matches how the old site worked — but it is weaker, and worth being clear about:
 a shared password gives no record of who came in, cannot be revoked for one
 person, and leaks permanently once anyone passes it on. Rotating it locks
@@ -59,16 +67,18 @@ Google's `hd` parameter — `hd` is a UI hint on the account chooser and is not 
 security control.
 
 Verified behaviour: signed out → redirect to `/signin` with a `callbackUrl`;
-no management cookie → `/manage/*` redirects to `/manage/unlock` with a
-`callbackUrl`; wrong password → the form re-renders with an error after a
-deliberate pause.
+no management cookie → `/manage/<brand>/*` redirects to `/manage/unlock` with
+a `callbackUrl`; wrong password → the form re-renders with an error after a
+deliberate pause; a brand with no management area (Dave's, Dog Haus, a typo) →
+404; **Lock Management** → that brand's cookie is deleted.
 
 ### Status: configured on the production deployment
 
 Google SSO is live on `pg1-restaurants.vercel.app`. `AUTH_GOOGLE_ID`,
 `AUTH_GOOGLE_SECRET` and `AUTH_SECRET` are set for production, preview and
 development. `ALLOWED_EMAIL_DOMAINS` is `pg1restaurants.com`, so any signed-in staff member
-reaches `/crew`. `/manage` is separate and needs `MANAGE_PASSWORD`.
+reaches the crew pages. Management is separate: Jersey Mike's and MÓGŪ need
+`MANAGE_PASSWORD`.
 
 **Google matches redirect URIs exactly**, so a hostname only works once its
 callback is registered on the OAuth client. Production is registered. To sign
@@ -108,11 +118,79 @@ logs, error tracking and email — a liability with no upside. Workspace-restric
 Google Forms give PG1 access control, responses in Sheets, and an audit trail
 for free, and PG1 already runs on Google.
 
-Each form reads a published Google Form URL from its own env var (see
-`.env.example`). Unset means the page shows "not set up yet" plus the HR
+Each form reads a published Google Form URL from its own env var — the names
+are listed against each form in `src/content/intranet/jm.ts`, and
+`scripts/create-google-forms.gs` creates the forms and prints the values ready
+to paste (see `scripts/README.md`). Unset means the page shows "not set up yet" plus the HR
 contact — never a dead form. The direct-deposit card also links to Paychex Flex,
 where employees can change their own bank details without the data touching
 anyone's inbox.
+
+## Crew and management, per brand
+
+Each brand runs its stores a little differently — different forms, contacts
+and processes — so every brand gets its own crew and management area.
+
+| Brand | Crew | Management |
+|---|---|---|
+| Jersey Mike's | `/crew/jersey-mikes` | `/manage/jersey-mikes` |
+| MÓGŪ | `/crew/mogu` | `/manage/mogu` |
+| Dave's Hot Chicken | not yet | not yet |
+| Dog Haus | not yet | not yet |
+
+`/crew` and `/manage` show a brand picker, and each brand's public page links to
+its two areas.
+
+**Jersey Mike's** mirrors the Crew and Management menus on
+[pg1restaurants.com/jm](https://www.pg1restaurants.com/jm):
+
+- **Crew** (Google sign-in): new hire info (uniform with buy links, apps,
+  underage rules, benefits), who to contact, and the W2, direct deposit and
+  resignation forms.
+- **Management** (password): core values, priorities, quick links and book
+  recommendations; the **HR Center** (12 forms); **Requests** (10 forms plus
+  maintenance); who to contact; store and vendor contacts; misc. files, Drive
+  folders and systems; an A–Z **glossary**; and the **FAQ**.
+
+**MÓGŪ** shows exactly the Jersey Mike's content under its own name and logo —
+it is the same intranet (`jm`) mapped to two brands, so it can't drift.
+
+The content lives in `src/content/intranet/jm.ts` (types in `types.ts`). Links
+inside it are written as `@crew/forms` or `@manage/hr#promotion` and resolve to
+whichever brand is being viewed.
+
+### Adding a brand (Dave's next)
+
+1. Write `src/content/intranet/<id>.ts` exporting an `Intranet`, following
+   `jm.ts`.
+2. In `src/intranet-access.ts`, add the id to `IntranetId`, map the brand's slug
+   to it, and add a case to `managePasswordFor` that reads a new variable such
+   as `MANAGE_PASSWORD_DHC`. Write it out as `process.env.MANAGE_PASSWORD_DHC`:
+   the middleware can't reliably read a variable whose name is computed.
+3. Register it in `intranets` in `src/content/intranet/index.ts` — TypeScript
+   refuses to build until you do.
+4. Set the password variable in Vercel. Until it is set, that brand's
+   management pages show the locked page.
+5. Its forms: a copy of `scripts/create-google-forms.gs` with that brand's
+   questions and prefixed variable names (`GOOGLE_FORM_DHC_W2`).
+
+### Old links
+
+`next.config.ts` redirects the old Wix paths (`/jm`, `/about-4`, `/about-5`,
+`/glossary`, `/faq`…) and this rebuild's first intranet URLs (`/crew/forms`,
+`/manage/requests`…) to the Jersey Mike's pages, so bookmarks keep working when
+the domain moves here. They are temporary (307) while more brands move over.
+
+### Files still hosted by Wix
+
+Some files — the uniform guideline, benefits flyer and open-enrollment slides,
+training guides, the weekly performance sheet, core values printout and a few
+more — are still served from the old site's file store at
+`pg1restaurants.com/_files/ugd/…`, as are a few old blog posts. They work today
+but **stop working when the domain moves off Wix**. Before cut-over, move them
+into Google Drive (or `public/`) and update the `FILES` map at the top of
+`jm.ts`; every one goes through its `wixFile()` helper, so they are all in one
+place.
 
 ## Content provenance
 
@@ -219,9 +297,11 @@ the ATS's own embed rather than maintaining two intake paths.
    leadership page, because replacing it means knowing whether a
    `@pg1restaurants.com` mailbox exists for him. Left working rather than
    guessed at.
-3. **Google Forms themselves.** The intranet pages are built and gated, but the
-   forms need creating in Google Forms and their URLs adding to the env. Until
-   then each card shows the HR fallback.
+3. **The full Jersey Mike's form set.** The 13 forms from the first version are
+   live. The 25 forms that mirror the old site, pull-downs included, need
+   creating by running `scripts/create-google-forms.gs` and pasting its output
+   into Vercel, then converting seven upload questions by hand — see
+   `scripts/README.md`. Until then the 12 new forms show the HR fallback.
 4. **Public store locations.** The intranet has all 51 store phone numbers, but
    no street addresses — the public site still links out to each brand's
    corporate locator. A proper locations page needs the addresses.
@@ -234,3 +314,5 @@ the ATS's own embed rather than maintaining two intake paths.
    have rules about franchisee sites using their marks. Worth clearing before
    launch.
 8. **Analytics and a CMS**, if PG1 wants to edit content without a developer.
+9. **Dave's Hot Chicken and Dog Haus** crew and management areas.
+10. **Wix-hosted files** need moving before the domain leaves Wix (see above).
